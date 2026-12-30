@@ -19,8 +19,8 @@ body{position:fixed;inset:0}html,body{height:100%;overflow:hidden;background:#3B
 .a{position:absolute}
 .bg{inset:0;width:100%;height:100%}
 .tone{position:absolute;inset:0;background:#6E5563;opacity:.1}
-.sh{position:absolute;border-radius:50%;background:#6B4D54;opacity:.38}
-.sh.water{background:#DDE6DC;opacity:.55}
+.sh{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(66,38,34,.62) 0,rgba(66,38,34,.5) 45%,rgba(66,38,34,.2) 78%,transparent);mix-blend-mode:multiply}
+.sh.water{background:#DDE6DC;opacity:.55;mix-blend-mode:normal}
 .panel{position:absolute;background:center/100% 100% no-repeat;filter:var(--sd)}.panel .panel,.panel .b{--sd:drop-shadow(-3px 4px 1px rgba(20,14,12,.4))}#over .rise,#over .pop{--sd:drop-shadow(-11px 12px 2px rgba(84,58,66,.45))}
 .t{position:absolute;white-space:nowrap;line-height:1.2;transform:translateY(-50%)}
 .t.c{transform:translate(-50%,-50%)}.t.r{transform:translate(-100%,-50%)}
@@ -77,8 +77,9 @@ button:focus-visible{outline:0}.kb button:focus-visible{outline:4px dashed #B23A
 .real{position:absolute;left:0;right:0;top:462px;height:64px;display:flex;align-items:center;justify-content:center;gap:64px}.real div{display:flex;align-items:center;gap:14px}#stage .real img{position:static;width:54px;height:54px;object-fit:contain}.real p{font-size:26px;line-height:1.3;color:var(--cream);white-space:nowrap}.real i{font-style:normal;color:var(--chalk)}.real b{font-weight:inherit;color:var(--sand)}.real small{display:block;font-size:21px;color:var(--chalk)}
 .pg{display:flex;justify-content:center;gap:14px;margin-bottom:14px}.pg s{text-decoration:none;font-size:40px;line-height:1;color:#8A5A3C;translate:0 -16px}#stage .pg i .cn{width:62px;height:58px;margin:9px 0}.pg i{font-style:normal;font-size:21px;line-height:1.3;color:var(--chalk);display:grid;justify-items:center;gap:8px;min-width:96px}#stage .pg img{position:static;width:76px;height:76px;object-fit:contain}#stage .pg .gone{animation:gone 1s .7s both}@keyframes gone{to{opacity:.3;filter:grayscale(1)}}.way{align-items:center}#stage .pg .ft{width:34px;height:17px}#stage .pg .ft:nth-child(odd){translate:0 -12px}#stage .pg .ft:nth-child(even){translate:0 12px}.pg i b{width:76px;height:76px;border-radius:50%;border:3px dashed rgba(123,94,73,.55);display:grid;place-items:center;font-size:39px;color:var(--sand)}
 .grab{cursor:grab;touch-action:none;filter:drop-shadow(0 0 0 #FBF1DC) drop-shadow(0 0 9px rgba(251,241,220,.95));transition:filter .15s}.grab:hover{filter:drop-shadow(0 0 3px #FBF1DC) drop-shadow(0 0 14px #FBF1DC)}.held{cursor:grabbing}
-.zone{position:absolute;border-radius:40px;border:5px dashed rgba(251,241,220,0);cursor:pointer;transition:border-color .15s,background .15s}.zone.ask{border-color:rgba(251,241,220,.85);animation:look2 1.1s ease-in-out infinite}.zone.on{border-color:#FBF1DC;background:rgba(251,241,220,.3)}
-@keyframes look2{50%{background:rgba(251,241,220,.18)}}.lineup~.zone.ask{border-color:rgba(178,58,30,.6)}.lineup~.zone.on{border-color:#B23A1E;background:rgba(228,164,86,.25)}
+.zone{position:absolute;cursor:pointer}
+@keyframes look2{50%{background:rgba(251,241,220,.18)}}@keyframes aim{50%{opacity:.5}}.aim{pointer-events:none;animation:aim 1.5s ease-in-out infinite}.aim.on{animation:none;filter:drop-shadow(0 0 7px #FFE3A0)}
+.mcard{position:absolute;width:280px;height:420px;transition:translate .18s,rotate .18s;filter:drop-shadow(-6px 8px 1.5px rgba(84,58,66,.38))}.mcard.on,.aim.on:has(+.mcard){translate:0 -10px}.aim:has(+.mcard){transition:translate .18s,opacity .18s;animation:none}.aim:has(+.mcard):not(.on){opacity:0}
 .lineup{position:absolute;inset:0;background:rgba(43,31,34,.55);animation:foot .25s both}.sus{position:absolute;transition:transform .15s}.sus:not(:disabled):not(.out):hover{transform:translateY(-8px) rotate(-1.2deg)}.sus.out{cursor:default}.sus.out img{filter:grayscale(.6);opacity:.5}
 .sus svg{position:absolute;left:0;top:0;width:204px;height:260px}.sus path{fill:none;stroke:#B8371B;stroke-width:9;stroke-linecap:round}.sus .draw path{stroke-dasharray:300;animation:chalkx .3s both}.sus .draw path+path{animation-delay:.25s}@keyframes chalkx{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
 .cl{position:absolute;left:0;right:0;top:449px;height:72px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:24px;color:var(--cream)}.cl span{color:var(--chalk);font-size:22px;margin-right:12px}.cl b{font-weight:inherit;margin-right:22px}.cl b:last-child{margin-right:0}#stage .cl img{position:static;width:44px;height:36px;object-fit:contain}.hud{z-index:2}
@@ -90,12 +91,12 @@ button:focus-visible{outline:0}.kb button:focus-visible{outline:4px dashed #B23A
 .keyonly:not(:focus-visible){opacity:0;pointer-events:none}
 #stage img.glow{filter:drop-shadow(0 0 3px #FBF1DC) drop-shadow(0 0 12px #FFE9A8)}
 #cast{position:absolute;inset:0;pointer-events:none;background:rgba(43,31,34,.38);animation:foot .25s both}#cast:empty{display:none}
-.talking .far,.met>:is(.mug,.jar,.coin,.sh,.folk),#stage:has(.tk) :is(.hush,.tally),#stage:has(.lineup) #trail,#stage:has(.lineup) :is(.mug,.clue,#scene>.coin,#scene>.sh,#scene img[data-who],#scene>.jar),#stage:has(.lineup,.rule) .side,#stage:has(.rule) .sgn{visibility:hidden}
+.talking .far,.met>:is(.mug,.jar,.coin,.sh,.folk,.aim),#stage:has(.tk) :is(.hush,.tally),#stage:has(.lineup) #trail,#stage:has(.lineup) :is(.mug,.clue,#scene>.coin,#scene>.sh,#scene img[data-who],#scene>.jar),#stage:has(.lineup,.rule) .side,#stage:has(.rule) .sgn{visibility:hidden}
 #shade{position:absolute;inset:0;background:#2B1F22;opacity:0;pointer-events:none;transition:opacity .3s}
 #shade.on{opacity:.42;pointer-events:auto}
 #sound{left:1768px;top:32px;width:116px;height:40px;font-size:20px;z-index:7}
 #vol{position:absolute;inset:0;z-index:6}.vol{position:absolute;height:44px;appearance:none;-webkit-appearance:none;background:linear-gradient(#B23A1E,#B23A1E) 0 50%/var(--p) 8px no-repeat,linear-gradient(#D9C4A0,#D9C4A0) 0 50%/100% 8px no-repeat;cursor:pointer;touch-action:none}
-.vol::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:40px;background:url(assets/coin.webp?v=35) center/contain no-repeat}.vol::-moz-range-thumb{width:42px;height:40px;border:0;border-radius:0;background:url(assets/coin.webp?v=35) center/contain no-repeat}
+.vol::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:40px;background:url(assets/coin.webp?v=37) center/contain no-repeat}.vol::-moz-range-thumb{width:42px;height:40px;border:0;border-radius:0;background:url(assets/coin.webp?v=37) center/contain no-repeat}
 .vol:focus{outline:0}.kb .vol:focus-visible{outline:4px dashed #B23A1E;outline-offset:2px;border-radius:10px}.voln{position:absolute;width:44px;height:44px;display:grid;place-items:center;font-size:26px;color:var(--cream)}
 #turn{display:none}
 @media (orientation:portrait) and (max-width:700px){#turn{display:block;position:fixed;left:0;right:0;bottom:12vh;text-align:center;color:var(--lite);font-size:20px}}
@@ -117,7 +118,7 @@ const raw=ms=>new Promise(r=>setTimeout(r,calm?Math.min(ms,120):ms));
 let run=0; // 장면이 바뀌면 이전 장면의 남은 동작은 멈춤
 const live=p=>{const r=run;return new Promise(ok=>p.then(v=>{if(r===run)ok(v)}))};
 const wait=ms=>live(raw(ms));
-const src=n=>`assets/${n}.webp?v=35`;
+const src=n=>`assets/${n}.webp?v=37`;
 const FONT=getComputedStyle(document.documentElement).getPropertyValue('--font');
 const fit=()=>{const d=document.documentElement,s=Math.min(d.clientWidth/1920,d.clientHeight/1080);stage.style.transform=`scale(${s}) translate(-50%,-50%)`};
 addEventListener('resize',fit);fit();
@@ -167,7 +168,7 @@ const even=e=>{e.style.marginLeft=-lean(e.textContent,parseFloat(e.style.fontSiz
 const BIG=1.09,txt=(p,s,x,y,z,c,al='')=>{z=Math.round(z*BIG);const e=add(p,'span','t '+al,{left:x,top:y,fontSize:z,color:c},s);return al==='c'?even(e):e};
 const label=(b,s,z=24)=>{z=Math.round(z*BIG);b.textContent=s;b.style.fontSize=z+'px';b.style.textIndent=-2*lean(s,z)+'px'};
 const btn=(p,n,s,x,y,w,h,f,cls='')=>{const b=add(p,'button','b '+cls,{left:x,top:y,width:w,height:h,paddingBottom:Math.max(4,h*.09),backgroundImage:`url(${src(n)})`});label(b,s);b.onclick=()=>{snd.knock();f(b)};return b};
-const shadow=(p,x,y,w,h,c='')=>add(p,'div','sh '+c,{left:x,top:y,width:w,height:h});
+const shadow=(p,x,y,w,h,c='')=>{if(!c){x+=w*.06;y+=h*.17;w*=.88;h*=.66}return add(p,'div','sh '+c,{left:x,top:y,width:w,height:h})};
 const coin=(p,x,y)=>img(p,'coin',x,y,58,54,'coin');
 const say=s=>$('#live').textContent=s;
 const post=(p,cx,y,h,water)=>{shadow(p,cx-34,y+h-9,68,16,water?'water':'');img(p,'post',cx-12,y,24,h)};
@@ -296,7 +297,7 @@ const into=(p,f)=>{host=p;f();host=null;return p};
 const far=f=>into(add(scene,'div','far'),f);
 const pair=()=>{pal(640,436,448,true);chat(1015,425,462,true)}; // 두 사람의 가운데 = 대화창 가운데(960)
 /* 만난 사람(손님)이 말할 때는 그 사람과 내가 마주 선다. guest를 정해 두면 대화가 끝날 때까지 그대로 둔다 */
-const MET={shop:['shop','망토 가게 주인',.473],sq:['sailor','네모 가면을 쓴 사람',.415],hex:['hood','육각 가면을 쓴 사람',.473],moon:['moon','달 가면을 쓴 사람',.441]};
+const MET={shop:['shop','망토 가게 주인',.473],sq:['sailor','네모 가면을 쓴 사람',.415],hex:['hood','육각 가면을 쓴 사람',.435],moon:['moon','달 가면을 쓴 사람',.441]};
 let guest=null;
 const meet=w=>w==='desk'?()=>{pal(505,436,448,true);stand('desk','desk','환전소 직원',.313,847,300,720);chat(1115,425,462,true)}:()=>{const [n,a,r]=MET[w];stand(n,w,a,r,775-231*r,425,462);chat(1015,425,462,true)};
 const close=(on,who)=>{const c=$('#cast');if(!on){c.innerHTML='';scene.classList.remove('talking','met');return}
@@ -313,11 +314,14 @@ const tally=(name,n)=>{const q=panel(scene,'chip_420',750,948,420,104,'hud pop t
 const hop=(e,h=26)=>calm||e.animate([{transform:'none'},{transform:`translateY(-${h}px) scale(1.03)`,offset:.4},{transform:'translateY(0) scale(1.05,.94)',offset:.75},{transform:'none'}],{duration:480,easing:'ease-out'});
 const shake=e=>calm||e.animate([0,-12,12,-9,9,-4,0].map(d=>({transform:`translateX(${d}px)`})),{duration:480});
 /* 물건을 집어 zones 중 한 곳에 놓기. 끌어도 되고, 물건을 누른 뒤 놓을 곳을 눌러도 된다 */
+/* 누를 곳은 그림 둘레에 붓으로 칠한 밝은 테두리(h_*)로 알려 준다 */
+const aim=(e,n,w,h)=>{const s=e.previousElementSibling?.classList.contains('sh')?e.previousElementSibling:e,a=img(e.parentNode,'h_'+n,parseFloat(e.style.left)-22,parseFloat(e.style.top)-22,w+44,h+44,'aim');a.style.scale=e.style.scale;s.before(a);return a};
+const lit=(b,...L)=>{b.onpointerenter=b.onfocus=()=>L.forEach(e=>e.classList.add('on'));b.onpointerleave=b.onblur=()=>L.forEach(e=>e.classList.remove('on'))};
 const carry=(item,zones)=>live(new Promise(res=>{const hx=parseFloat(item.style.left),hy=parseFloat(item.style.top),W=item.offsetWidth,H=item.offsetHeight;let d=null,held=false,fin=false;const r0=run;item.classList.add('grab');item.style.zIndex=4;
-  const Z=zones.map((z,i)=>{const b=add(scene,'button','zone',{left:z.x,top:z.y,width:z.w,height:z.h});b.setAttribute('aria-label',z.name+'에 놓기');b.classList.add('ask');b.onclick=()=>put(i);return b});scene.append(item);
+  const Z=zones.map((z,i)=>{const b=add(scene,'button','zone',{left:z.x,top:z.y,width:z.w,height:z.h});b.setAttribute('aria-label',z.name+'에 놓기');const a=z.aim=aim(z.el,...z.halo);lit(b,a,z.el);b.onclick=()=>put(i);return b});scene.append(item);
   const near=(x,y)=>{let k=-1,m=1e9;zones.forEach((z,i)=>{if(x>z.x-45&&x<z.x+z.w+45&&y>z.y-45&&y<z.y+z.h+45){const q=Math.hypot(x-z.x-z.w/2,y-z.y-z.h/2);if(q<m){m=q;k=i}}});return k};
-  const mark=k=>Z.forEach((b,i)=>b.classList.toggle('on',i===k));const hold=v=>{held=v;item.classList.toggle('held',v)};
-  const put=i=>{if(fin)return;fin=true;clearInterval(cue);Z.forEach(b=>b.remove());item.classList.remove('grab','held');item.style.zIndex='';item.onpointerdown=item.onpointermove=item.onpointerup=item.onpointercancel=item.onclick=null;snd.knock();res(i)};
+  const mark=k=>zones.forEach((z,i)=>[z.aim,z.el].forEach(e=>e.classList.toggle('on',i===k)));const hold=v=>{held=v;item.classList.toggle('held',v)};
+  const put=i=>{if(fin)return;fin=true;clearInterval(cue);Z.forEach(b=>b.remove());zones.forEach(z=>{z.aim.remove();z.el.classList.remove('on')});item.classList.remove('grab','held');item.style.zIndex='';item.onpointerdown=item.onpointermove=item.onpointerup=item.onpointercancel=item.onclick=null;snd.knock();res(i)};
   const home=()=>{const a=parseFloat(item.style.left)-hx,b=parseFloat(item.style.top)-hy;item.style.left=hx+'px';item.style.top=hy+'px';if(!calm)item.animate([{transform:`translate(${a}px,${b}px)`},{transform:'none'}],{duration:260,easing:'ease-out'})};
   item.onpointerdown=e=>{e.preventDefault();item.setPointerCapture(e.pointerId);const p=pt(e);d={x:p[0]-parseFloat(item.style.left),y:p[1]-parseFloat(item.style.top),s:p,moved:false};snd.chalk()};
   item.onpointermove=e=>{if(!d)return;const p=pt(e);if(Math.hypot(p[0]-d.s[0],p[1]-d.s[1])>8)d.moved=true;if(!d.moved)return;hold(true);item.style.left=p[0]-d.x+'px';item.style.top=p[1]-d.y+'px';mark(near(p[0],p[1]))};
@@ -340,11 +344,11 @@ const trace=(paths,lay,names,tags)=>live(new Promise(res=>{const G=paths.map(cur
   const h=things(0,0,120,150,'돋보기로 발자국 따라가기');h.className='grab';img(h,'lens',20,10,84,140);h.style.zIndex=4;const vis=[];
   const draw=()=>{const p=N[b][i];h.style.left=p[0]-56+'px';h.style.top=p[1]-46+'px';if(Math.abs(i-last)>=4){last=i;snd.step()}
     vis.forEach(e=>e.remove());vis.length=0;for(let k=10;k<i;k+=4){const a=N[b][k],c=N[b][k+1]||a,z=N[b][k-1],r=Math.atan2(c[1]-z[1],c[0]-z[0]),s=(k/4|0)%2?8:-8,e=document.createElementNS(NS,'g');e.setAttribute('transform',`translate(${a[0]-Math.sin(r)*s} ${a[1]+Math.cos(r)*s}) rotate(${r*57.3})`);e.innerHTML='<ellipse cx="4" rx="7.5" ry="4.3" fill="#B8371B"/><ellipse cx="-8.5" rx="3.6" ry="3.2" fill="#B8371B"/>';lay.append(e);vis.push(e)}};
-  const D=(k,j,p)=>Math.hypot(N[k][j][0]-p[0],N[k][j][1]-p[1]);const done=()=>{if(fin)return;fin=true;clearInterval(cue);K.forEach(k=>k.remove());h.remove();res(b)};
+  const D=(k,j,p)=>Math.hypot(N[k][j][0]-p[0],N[k][j][1]-p[1]);const done=()=>{if(fin)return;fin=true;clearInterval(cue);K.forEach(k=>{k.halo.remove();k.remove()});h.remove();res(b)};
   const move=p=>{for(let t=0;t<40;t++){let m=D(b,i,p),B=b,I=i;for(const k of i<22?[0,1]:[b])for(let j=Math.max(8,i-4);j<=Math.min(N[k].length-1,i+6);j++){const q=D(k,j,p);if(q<m-.5){m=q;B=k;I=j}}if(B===b&&I===i)break;b=B;i=I}draw();if(i>=N[b].length*.82)done()};
   h.onpointerdown=e=>{e.preventDefault();h.setPointerCapture(e.pointerId);on=true};h.onpointermove=e=>{if(on&&!S.busy&&!fin)move(pt(e))};h.onpointerup=h.onpointercancel=()=>on=false;
   /* 간판을 누르면 돋보기가 그쪽 발자국을 스스로 따라간다 */
-  const K=names.map((n,k)=>{const g=tags[k],q=things(parseFloat(g.style.left)-8,parseFloat(g.style.top)-8,296,76,n+' 발자국 따라가기');q.className='zone ask';q.onclick=async()=>{if(S.busy||fin)return;S.busy=true;on=false;snd.knock();hop(g);while(i>14&&b!==k){i=Math.max(14,i-3);draw();await wait(16)}b=k;for(;i<N[k].length-4;i+=2){draw();await wait(24)}done()};return q});draw();const r0=run,cue=setInterval(()=>{if(r0!==run)return clearInterval(cue);if(!on&&!calm&&i<18)h.animate([{transform:'none'},{transform:'translateY(-34px)',offset:.45},{transform:'none'}],{duration:900,easing:'ease-in-out'})},2400)}));
+  const K=names.map((n,k)=>{const g=tags[k],q=things(parseFloat(g.style.left)-8,parseFloat(g.style.top)-8,296,76,n+' 발자국 따라가기');q.className='zone';const a=aim(g,'chip',280,60);q.halo=a;lit(q,a);q.onclick=async()=>{if(S.busy||fin)return;S.busy=true;on=false;snd.knock();hop(g);while(i>14&&b!==k){i=Math.max(14,i-3);draw();await wait(16)}b=k;for(;i<N[k].length-4;i+=2){draw();await wait(24)}done()};return q});draw();const r0=run,cue=setInterval(()=>{if(r0!==run)return clearInterval(cue);if(!on&&!calm&&i<18)h.animate([{transform:'none'},{transform:'translateY(-34px)',offset:.45},{transform:'none'}],{duration:900,easing:'ease-in-out'})},2400)}));
 
 /* 0. 시작 */
 const COME=[[1535,903],[1250,908],[980,908],[725,903]]; // 빵집 주인 앞까지 걸어가는 길
@@ -357,7 +361,7 @@ function title(){S.busy=false;label($('#back'),'이전으로',18);soundBtn();bas
   const gone=e=>{e.previousSibling.remove();e.remove()};
   const m=(k,t)=>`<i><img src="${src(k)}" alt="">${t}</i>`,coins=(n,c='')=>`<img class="cn ${c}" src="${src('coin')}" alt="">`.repeat(n),to='<s>→</s>',PG=[
     ['모두가 가면을 쓰는 마을이에요','<div class="pg way">'+m('m_circle','빵집 주인')+to+m('m_moon','우유 장수')+`<i>${coins(1)}우유값</i>`+'</div>코인을 쓰면 장부에 적혀 <b>모두가 봐요.</b><br>그래서 이름을 숨기려고 가면을 써요.','다음',()=>{gone(me);mo=stand('moon','moon','달 가면을 쓴 우유 장수',.441,1436,452,448);[bk,mo].forEach(e=>hop(e,24))}],
-    ['빵집 코인 5개를 도둑맞았어요','<div class="pg">'+coins(5,'gone')+'</div>내일 마을 축제에 쓸 코인이에요.<br>도둑도 가면을 써서 <b>얼굴을 아무도 몰라요.</b>','다음',()=>{gone(mo);hop(bk,50)}],
+    ['빵집 코인 5개를 도둑맞았어요','<div class="pg">'+coins(5)+'</div>내일 마을 축제에 쓸 코인이에요.<br>도둑도 가면을 써서 <b>얼굴을 아무도 몰라요.</b>','다음',()=>{gone(mo);hop(bk,50)}],
     ['나는 마을의 추적반이에요','<div class="pg way">'+m('m_diamond','나')+m('m_book','장부 읽기')+m('lens','단서 찾기')+'</div>코인이 <b>누구에게 갔는지</b> 장부를 보고 따라가요.<br>빵집 주인을 도와 도둑을 찾아 주세요!','빵집으로 가기',()=>{me=hero(1426.5,468,432);if(!calm)me.animate([{opacity:0,transform:'translateX(160px)'},{opacity:1,transform:'none'}],{duration:600,easing:'ease-out'}).finished.then(()=>hop(me,40)).catch(()=>{})}]];
   const go1=btn(scene,'btn_red','시작하기',800,782,320,86,async()=>{if(S.busy)return;S.busy=true;go1.remove();fl.remove();side(bk,0);if(!calm){q.animate([{transform:'none'},{transform:'translateY(14px)',offset:.25},{transform:'translateY(-800px)'}],{duration:550,easing:'ease-in',fill:'forwards'});await wait(520)}q.remove();n=panel(scene,'note',600,302,720,520,'pop');S.busy=false;page()},'start');label(go1,'시작하기',36);go1.style.paddingBottom='2px';go1.focus({preventScroll:true});say('가면 마을의 사라진 코인. 가상자산 추적을 배우는 추리 게임');
   let k=0;const page=()=>{n.innerHTML='';const [ti,h,b,act]=PG[k];txt(n,ti,360,66,38,'var(--sand)','c');img(n,'line',54,104,612,5);add(n,'div','mid',{fontSize:29,lineHeight:1.42},`<div class="pop">${h}</div>`);act();
@@ -395,13 +399,13 @@ async function scene2(){base('bg_bakery');const bk=pal(430,436,448,true);S.busy=
   sign(740,'도둑이 되었다고 생각해 봐요','도둑은 코인을 어떻게 쓸까요?');await wait(500);
   await talk(['baker','도둑이 훔친 코인을 어디에 써 버리면<br>영영 못 찾는 것 아닌가?'],['me','제가 도둑처럼 빵을 사 볼게요! 코인은 한 묶음이라<br>통째로 내고 <b>거스름돈</b>을 받아야 해요.']);
   const g=add(scene,'div','');sign(800,'묶음을 끌어다 놓거나, 빵집 주인을 누르세요','코인 묶음을 빵집 주인에게 주세요');arrow(g,1040,570,790,570,'#5B3422',17);arrow(g,1040,570,790,570,'#FBF1DC',9);puzzle('B');
-  await carry(pack,[{x:430,y:436,w:310,h:352,name:'빵집 주인'}]);over2();g.remove();sign(800,'5개를 내고 3개짜리 빵을 샀어요','거스름돈 2개가 남았어요');const L=ledger(757,265,[],0);await fly(pack,620,500,350,20);pack.remove();hop(bk);snd.coin();
+  await carry(pack,[{x:430,y:436,w:310,h:448,name:'빵집 주인',el:bk,halo:['baker_side',300,448]}]);over2();g.remove();sign(800,'5개를 내고 3개짜리 빵을 샀어요','거스름돈 2개가 남았어요');const L=ledger(757,265,[],0);await fly(pack,620,500,350,20);pack.remove();hop(bk);snd.coin();
   const br=img(scene,'bread',700,470,76,109,'','산 빵');await fly(br,1213,448,800,60);L.row([['m_diamond','m_circle'],'마름모 → 동그라미','빵값',3],0,true);snd.chalk();
   await talk(['baker','빵이 3코인이니 거스름돈은 <b>2개</b>일세.<br>가면은 몇 개든 만들 수 있네. 어디로 받겠나?']);
   const d=add(scene,'div','lineup');askbox(d,['코인을 끌어다 놓거나, 가면을 누르세요','거스름돈 2개를 어느 가면으로 받을까요?']);const q=panel(d,'board1160x550',380,307,1160,604,'pop');
-  [['mask_diamond',240,'쓰던 가면','장부에 이미 적혀 있어요'],['mask_oval',920,'새 가면','아무도 누군지 몰라요']].forEach(([m,x,a,b])=>{img(q,m,x-(x<500?80:90),100,x<500?160:180,280);txt(q,a,x,425,30,'var(--cream)','c');txt(q,b,x,464,21,'var(--chalk)','c')});txt(q,'거스름돈 2개',580,150,30,'var(--sand)','c');arrow(q,462,250,402,250);arrow(q,698,250,758,250);
+  const card2=[['mask_diamond','쓰던 가면','장부에 이미 적혀 있어요',160],['mask_oval','새 가면','아무도 누군지 몰라요',180]].map(([m,a,b,w],i)=>{const c=add(q,'div','mcard',{left:i?780:100,top:80});img(c,'maskcard',0,0,280,420);img(c,m,140-w/2,24,w,280);img(c,'btn_ochre',45,316,190,50);txt(c,a,140,339,26,'var(--ink)','c');txt(c,b,140,388,20,'var(--chalk)','c');return c});txt(q,'거스름돈 2개',580,150,30,'var(--sand)','c');arrow(q,462,250,402,250);arrow(q,698,250,758,250);
   const ch=things(866,509,188,90,'거스름돈 2개');ch.classList.add('lift');[0,98].forEach(x=>img(ch,'coin',x,3,90,84,'coin'));puzzle('B2');
-  for(;;){const z=await carry(ch,[{x:480,y:387,w:280,h:420,name:'쓰던 마름모 가면'},{x:1160,y:387,w:280,h:420,name:'새 타원 가면'}]);if(z===1)break;S.busy=true;await talk(['baker','그 가면은 장부에 이미 적혀 있지 않나.<br>누가 봐도 자네인 줄 알 걸세!']);ch.style.left='866px';ch.style.top='509px';S.busy=false}
+  for(;;){const z=await carry(ch,[{x:480,y:387,w:280,h:420,name:'쓰던 마름모 가면',el:card2[0],halo:['maskcard',280,420]},{x:1160,y:387,w:280,h:420,name:'새 타원 가면',el:card2[1],halo:['maskcard',280,420]}]);if(z===1)break;S.busy=true;await talk(['baker','그 가면은 장부에 이미 적혀 있지 않나.<br>누가 봐도 자네인 줄 알 걸세!']);ch.style.left='866px';ch.style.top='509px';S.busy=false}
   over2();await fly(ch,1206,501,300,20);snd.yes();await wait(500);ch.remove();await fade(d);L.row([['m_diamond','m_oval'],'마름모 → 타원','거스름돈',2],1,true);snd.chalk();await wait(500);
   await talk(['me','장부만 보면 딴사람이 받은 것 같죠?<br>하지만 새 가면도 <b>사실은 저예요.</b>']);
   await card(2,'거스름돈은 낸 사람에게 돌아와요',q=>{mk(q,'m_diamond',290,206,120,'코인을 낸 나');mk(q,'m_oval',870,206,120,'거스름돈을 받은 나');heap(q,580,146,2);arrow(q,410,221,750,221);txt(q,'거스름돈',580,254,22,'var(--chalk)','c')},'가면은 달라도 <b>같은 사람</b>이에요.',[['coin','거스름돈','체인지','낸 사람에게 되돌아오는 코인이에요']],'세모 가면 쫓기');go(3)}
@@ -416,7 +420,7 @@ async function scene3(){base('bg_village');S.busy=true;const lay=layer(),red=lay
   await talk(['me','하나는 물건값, 하나는 <b>거스름돈</b>이에요.<br>망토 가게에 무엇을 샀는지 물어볼게요!']);
   const nm=panel(scene,'chip_210',740,384,210,60,'far pop');txt(nm,'망토 가게',105,30,23,'var(--cream)','c');
   sign(800,'망토 가게 문을 누르세요','도둑은 얼마짜리를 샀을까요?');puzzle('C');
-  const p=things(768,446,156,250,'망토 가게 문 두드리기');p.className='zone ask far';await live(new Promise(res=>p.onclick=()=>{p.remove();snd.knock();setTimeout(()=>snd.knock(),170);res()}));over2();await wait(450);
+  const p=things(768,446,156,250,'망토 가게 문 두드리기');p.className='zone far';const dr=img(scene,'door',766,438,160,270,'far'),da=aim(dr,'door',160,270);da.classList.add('far');lit(p,da);await live(new Promise(res=>p.onclick=()=>{p.remove();da.remove();hop(dr,8);snd.knock();setTimeout(()=>snd.knock(),170);res()}));over2();await wait(450);
   await talk(['shop','세모 가면 손님이요? 코인 5개를 내고<br><b>3코인</b>짜리 망토를 사 갔어요.']);
   nm.innerHTML='';txt(nm,'망토',22,30,23,'var(--cream)');for(let i=0;i<3;i++)img(nm,'coin',88+i*34,16,30,28);
   sign(800,'돋보기를 끌어 따라가거나, 간판을 누르세요','거스름돈은 어느 쪽으로 갔을까요?');puzzle('D');
@@ -444,25 +448,36 @@ const flee=async()=>{const P=[[1090,735,250],[1200,640,196],[1238,520,142],[1226
   const F=[];for(let s=0;s<P.length-1;s++)for(let j=0;j<4;j++){const m=P[s].map((v,k)=>v+(P[s+1][k]-v)*j/4);F.push(at(m,j%2?m[2]*.06:0))}F.push(at(P[4],0,1));
   const st=setInterval(()=>snd.step(),170);setTimeout(()=>clearInterval(st),2250);await live(rn.animate(F,{duration:2300,fill:'forwards'}).finished);const z=at(P[4]).transform;await live(rn.animate([{transform:z,opacity:1},{transform:z+' translateX(90px)',opacity:0}],{duration:260,fill:'forwards'}).finished);bx.remove()};
 
+/* 발끝 자리와 키([x,y,h])를 따라 뛰어간다 */
+const dash=async(n,P,D)=>{const w=add(scene,'div','',{position:'absolute',left:0,top:0,width:0,height:0,pointerEvents:'none'}),H=P[0][2],e=img(w,n,0,0,H*RUN,H);e.style.transformOrigin='0 0';const at=([x,y,h],u)=>({transform:`translate(${x-h*RUN/2}px,${y-h-u}px) scale(${h/H})`}),F=[];
+  for(let s=0;s<P.length-1;s++)for(let j=0;j<4;j++){const m=P[s].map((v,k)=>v+(P[s+1][k]-v)*j/4);F.push(at(m,j%2?m[2]*.06:0))}F.push(at(P[P.length-1],0));e.style.transform=F[F.length-1].transform;if(calm){await wait(500);return w}
+  const st=setInterval(()=>snd.step(),170);setTimeout(()=>clearInterval(st),D);await live(e.animate(F,{duration:D}).finished);return w};
+
 /* 4. 섬: 도착 기록을 모으고, 별 가면의 주인을 찾아 준다 */
 async function scene4(){base('bg_island');S.busy=true;const lay=layer();
-  const P=[['sailor','m_square','네모 가면',514,452,112,270,572,740,[523,701,106]],['hood','m_hex','육각 가면',866,482,128,270,930,770,[875,731,121]],['moon','m_moon','달 가면',1150,506,119,270,1209,794,[1159,755,113]]];
-  const F=P.map(([i,,n,x,y,w,h,,,s])=>{shadow(scene,s[0],s[1],s[2],30);return img(scene,i,x,y,w,h,'folk',n+'을 쓴 사람')});trail(2);meter();sign(800,'별 가면을 뒤쫓아 다리를 건넜어요','거의 다 잡았어요!');await wait(500);
-  await walk(lay,[[-8,902],[40,850],[110,790],[190,705],[270,640],[320,590],[380,552],[430,535]],{ms:70,gap:31});
-  shadow(scene,384,584,84,16);const fall=things(384,512,84,84,'별 가면');img(fall,'m_star',0,0,84,84);snd.no();
-  if(!calm)fall.animate([{transform:'translateY(-150px) rotate(30deg)',opacity:0},{transform:'translateY(0) rotate(-20deg)',opacity:1,offset:.7},{transform:'translateY(-12px) rotate(-8deg)',offset:.85},{transform:'none'}],{duration:650,easing:'ease-in'});
-  sign(800,'발자국이 여기서 끊겼어요','앗, 가면만 남기고 사라졌어요');await wait(700);far(()=>{pal(14,520,252,true);chat(200,410,262,true)}).classList.add('pop');await wait(700);
+  const P=[['sailor','m_square','네모 가면',514,452,112,270,572,740,[523,701,106]],['hood','m_hex','육각 가면',867,462,126,290,930,770,[875,731,121]],['moon','m_moon','달 가면',1150,506,119,270,1209,794,[1159,755,113]]];
+  const F=P.map(([i,,n,x,y,w,h,,,s])=>{shadow(scene,s[0],s[1],s[2],30);const e=img(scene,i,x,y,w,h,'folk',n+'을 쓴 사람');e.style.opacity=e.previousSibling.style.opacity=0;return e});trail(2);meter();sign(800,'도둑이 다리를 건너 달아나요','거의 다 잡았어요!');await wait(500);
+  /* 도둑이 다리를 건너 뛰어오다 가면을 떨구고, 맨얼굴을 가린 채 골목으로 사라진다. 뒤이어 두 사람이 쫓아온다 */
+  const ft=walk(lay,[[-8,902],[40,850],[110,790],[190,705],[270,640],[320,590],[380,552],[430,535]],{ms:58,gap:31});
+  const r1=await dash('runner',[[-80,985,262],[70,840,250],[200,712,238],[320,615,226],[425,580,216]],1700);
+  shadow(scene,384,584,84,16);const fall=things(384,512,84,84,'별 가면');img(fall,'m_star',0,0,84,84);snd.no();r1.remove();
+  if(!calm)fall.animate([{transform:'translateY(-135px) rotate(20deg)'},{transform:'translateY(0) rotate(-20deg)',offset:.7},{transform:'translateY(-12px) rotate(-8deg)',offset:.85},{transform:'none'}],{duration:650,easing:'ease-in'});
+  sign(800,'가면을 떨어뜨리고 골목으로 달아났어요','앗, 도둑을 놓쳤어요!');
+  const r2=await dash('runner2',[[425,580,216],[475,505,180],[515,415,142],[560,315,104],[600,225,72]],1500);if(!calm)await live(r2.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'}).finished);r2.remove();await ft;
+  const g0=far(()=>{pal(14,520,252,true);chat(200,410,262,true)}),[bs,be,ms,me]=g0.children,come=(s,e,x,y,d,D)=>{if(calm)return;const n=8,f=(u,k)=>Array.from({length:n*2+1},(_,i)=>({transform:`translate(${k*x*(1-i/n/2)}px,${y*(1-i/n/2)-(i%2?u:0)}px)`})),o={duration:D,delay:d,fill:'backwards'};s.animate(f(0,1),o);return e.animate(f(13,e.style.scale?-1:1),o).finished};
+  const sp=calm?0:setInterval(()=>snd.step(),210);if(!calm)me.style.scale='';const c1=come(ms,me,-370,352,0,1500),c2=come(bs,be,-230,219,350,1500);await live(Promise.all([c1,c2]));clearInterval(sp);me.style.scale='-1 1';await wait(200);
+  F.forEach((e,i)=>[e.previousSibling,e].forEach(o=>{o.style.opacity='';if(!calm)o.animate([{opacity:0,transform:'translateX(26px)'},{opacity:1,transform:'none'}],{duration:420,delay:i*140,fill:'backwards',easing:'ease-out'})}));sign(800,'골목을 돌아 나오니 세 사람이 서 있어요','도둑은 어디로 갔을까요?');await wait(1100);
   const L=ledger(757,265,[['m_star','별 가면','3시 10분에 떠남',2]],0);img(L,'line',36,152,338,5);txt(L,'섬에 온 뒤의 기록은 없어요',205,202,20,'var(--chalk)','c');snd.chalk();
   await talk(['me','별 가면을 버리고 딴 가면으로<br>바꿔 쓴 거예요!'],['baker','섬은 장부를 따로 써서 여기 온 뒤는 안 적혀 있군.<br>저 세 사람에게 <b>언제 왔는지</b> 물어보세.']);
   await chapter('섬에서',['m_star','버린 가면',2,'바꿔 쓴 가면'],'도둑은 어떤 가면으로 바꿔 썼을까요?','별 가면은 3시 10분에 2개를 들고 떠났어요.<br>그 뒤에 <b>2개를 들고 온 사람</b>을 찾으세요.','물어보러 가기');
   const g=add(scene,'div','far');const T=P.map(([,m,n,,,,,cx,y])=>{post(g,cx,y-6,120,true);return nameTag(g,cx,y,230,m,n)});
   const told=(i,s)=>{const [,m,n,,,,,cx,y]=P[i];T[i].remove();const q=T[i]=panel(g,'chip_310',cx-130,y-12,260,90,'pop'),a=add(q,'div','',{position:'absolute',left:0,top:10,width:260,display:'flex',alignItems:'center',justifyContent:'center',gap:'8px',fontSize:23,color:'var(--cream)'}),e=add(a,'img','',{position:'static',width:34,height:34});e.src=src(m);e.alt='';add(a,'span','',{},n);txt(q,s,130,65,22,'var(--sand)','c')};const tags=v=>g.style.visibility=v?'':'hidden';
   const D=[['sq','m_square','3시 11분 · 코인 5개','<b>3시 11분</b>에 왔지. 밀가루를 판<br>코인 <b>5개</b>를 들고 왔다네.'],['hex','m_hex','3시 13분 · 코인 2개','…<b>3시 13분</b>에요. 코인은 <b>2개</b>고요.<br>바쁜데 이제 가 봐도 되죠?'],['moon','m_moon','2시 15분 · 코인 2개','<b>2시 15분</b>부터 있었어요.<br>우유를 판 코인 <b>2개</b>를 들고 왔죠.']],C=[[[637,637],[691,637],[625,673],[679,673],[733,673]],[[1001,703],[1057,703]],[[1281,727],[1337,727]]];
-  sign(800,'세 사람을 한 명씩 눌러 보세요','섬에 언제 도착했나요?');puzzle('E');const box=tally('들은 말',3);
-  await live(new Promise(res=>{let n=0;P.forEach(([,,nm,x,y,w,h],i)=>{const b=things(x-20,y-10,w+40,h+80,nm+'에게 물어보기');b.className='person';b.onclick=async()=>{if(S.busy)return;S.busy=true;b.remove();hop(F[i]);snd.knock();const [w,m,s,l]=D[i];guest=w;await wait(250);
+  const HA=[['sailor',112,270],['hood',126,290],['moon',119,270]];sign(800,'세 사람을 한 명씩 눌러 보세요','섬에 언제 도착했나요?');puzzle('E');const box=tally('들은 말',3);
+  await live(new Promise(res=>{let n=0;P.forEach(([,,nm,x,y,w,h],i)=>{const b=things(x-20,y-10,w+40,h+80,nm+'에게 물어보기');b.className='zone';const a=aim(F[i],...HA[i]);lit(b,a);b.onclick=async()=>{if(S.busy)return;S.busy=true;b.remove();a.remove();hop(F[i]);snd.knock();const [w,m,s,l]=D[i];guest=w;await wait(250);
       await talk(...(n?[]:[['me','도둑을 쫓는 추적반이에요. 섬에 <b>언제</b>,<br>코인 <b>몇 개</b>를 들고 오셨어요?']]),[w,l]);guest=null;C[i].forEach(p=>coin(scene,...p).classList.add('pop'));told(i,s);n++;box.add(m);sub(n<3?'다른 사람에게도 물어보세요':'모두 물어봤어요');S.busy=false;rest();if(n===3){S.busy=true;setTimeout(()=>{S.busy=false;res()},900)}}})}));
   box.off();over2();sign(800,'들은 말을 장부와 맞춰 보고, 별 가면을 주인에게 주세요','별 가면은 누가 버렸을까요?');puzzle('E2');
-  for(;;){const k=await carry(fall,P.map(([,,n,x,y,w,h])=>({x:x-14,y:y-8,w:w+28,h:h+10,name:n})));S.busy=true;if(k===1)break;const h=hi;shake(F[k]);tags(0);T[k].style.color='';[...T[k].children].forEach(e=>e.style.opacity=.4);fall.style.left='384px';fall.style.top='512px';await oops(k?['moon','저는 2시 15분에 왔어요.<br>별 가면이 떠나기도 전이라고요!']:['sq','내가 가져온 건 5개야.<br>별 가면은 2개를 들고 떠났다며?']);tags(1);S.busy=false;hi=h;rest()}
+  for(;;){const k=await carry(fall,P.map(([,,n,x,y,w,h],i)=>({x:x-14,y:y-8,w:w+28,h:h+10,name:n,el:F[i],halo:HA[i]})));S.busy=true;if(k===1)break;const h=hi;shake(F[k]);tags(0);T[k].style.color='';[...T[k].children].forEach(e=>e.style.opacity=.4);fall.style.left='384px';fall.style.top='512px';await oops(k?['moon','저는 2시 15분에 왔어요.<br>별 가면이 떠나기도 전이라고요!']:['sq','내가 가져온 건 5개야.<br>별 가면은 2개를 들고 떠났다며?']);tags(1);S.busy=false;hi=h;rest()}
   win();over2();hop(F[1],40);const [,,,hx,hy,hw]=P[1];fall.style.left=hx+hw/2-42+'px';fall.style.top=hy-64+'px';snd.yes();trail(3,true);tags(0);sign(800,'2개가 떠나고, 3분 뒤 2개가 도착했어요','육각 가면이 수상해요!');
   await talk(['me','개수도 같고 시간도 딱 이어져요.<br>육각 가면이 <b>별 가면의 주인</b>일 거예요!'],['baker','저 <b>망토</b>도 그 가게 물건일세! 앗, 환전소로 가네.<br>코인을 <b>진짜 돈</b>으로 바꾸려는 거야!']);
   await card(3,'개수와 시간이 맞으면 이어 봐요',q=>{mk(q,'m_star',290,200,116,'3시 10분에 떠남','코인 2개');mk(q,'m_hex',870,200,116,'3시 13분에 도착','코인 2개');heap(q,580,140,2);arrow(q,410,215,750,215);txt(q,'3분 뒤',580,248,22,'var(--chalk)','c')},'<b>별 가면과 육각 가면</b>은 같은 사람일 가능성이 커요.',[['m_book','두 장부 맞춰 보기','크로스체인 추적','서로 다른 블록체인의 기록을 이어요']],'환전소로 가기');go(5)}
@@ -473,8 +488,8 @@ const lb=(cx,a,b)=>{const q=panel(scene,'chip_310',cx-155,946,310,86,'pop');txt(
 const hall=()=>{base('bg_office');};
 const us=()=>{pal(240,452,468,true);chat(1397,412,510,true)};
 /* 도둑은 항아리를 두 손으로 안고 있다. 훔친 코인은 두 손에 하나씩 쥐고 있다 */
-const HAND=[[846,740],[1020,740]],MOUTH=[942,624];
-const thief=()=>{shadow(scene,857,889,218,70);const h=img(scene,'hoodjar',804,326,312,600,'mug','육각 가면을 쓰고 섞는 항아리를 안은 사람');return h};
+const HAND=[[846,685],[1020,685]],MOUTH=[942,569];
+const thief=()=>{shadow(scene,857,889,218,70);const h=img(scene,'hoodjar',804,271,313,655,'mug','육각 가면을 쓰고 섞는 항아리를 안은 사람');return h};
 async function scene5(){hall();us();S.busy=true;const jar=thief();jar.style.transformOrigin='50% 96%';const N=near(),qm=[],hot=HAND.map(p=>coin(scene,...p));trail(3);sign(800,N?'바짝 쫓아와서, 돈으로 바꾸기 전에 만났어요':'조금 늦었어요. 벌써 돈으로 바꾸려고 해요','도둑이 환전소에 왔어요');
   const mix=SIX.slice(0,4).map(p=>coin(scene,...p));await wait(500);
   await talk(['me','도둑이 여러 코인을 섞는 항아리를 들고 왔어요.<br>훔친 <b>2개</b>에서 눈을 떼지 마세요!']);
@@ -508,8 +523,8 @@ async function scene6(){hall();far(us).classList.add('solo');S.busy=true;SIX.fil
   const U=lineup(['기회는 한 번! 남은 두 사람 중에서 고르세요','도둑은 누구일까요?'],[['thread','빨간 실'],['m_star','3시 10분에 떠남'],['m_hex','3시 13분에 섬 도착']],[0,'아무도 못 봤대요','2시 15분부터 섬에 있었어요']);puzzle('G');
   S.pick=await U.ask(async(i,c)=>{hop(c);return true});over2();await wait(500);
   await talk(['baker',S.pick===1?'우리 점원이? 그럴 리가 없네!<br>얼굴을 보기 전엔 못 믿어.':'우유 장수가? 매일 아침 보는 사이인데…<br>어서 얼굴을 확인해 보세.']);await U.shut();
-  const dark=add(scene,'div','',{position:'absolute',left:927,top:350,width:96,height:108,borderRadius:'46%',background:'#4B3524'});
-  const K=[['m_tri','세모',112],['m_star','별',118],['m_hex','육각',108]].map(([m,n,z])=>{const b=things(975-z/2,404-z/2,z,z,n+' 가면 벗기기');img(b,m,0,0,z,z);if(m!=='m_hex')b.style.visibility='hidden';return b});
+  const dark=add(scene,'div','',{position:'absolute',left:927,top:295,width:96,height:108,borderRadius:'46%',background:'#4B3524'});
+  const K=[['m_tri','세모',112],['m_star','별',118],['m_hex','육각',108]].map(([m,n,z])=>{const b=things(975-z/2,349-z/2,z,z,n+' 가면 벗기기');img(b,m,0,0,z,z);if(m!=='m_hex')b.style.visibility='hidden';return b});
   sign(800,'육각 가면을 잡고 휙 당겨 보세요','가면을 벗겨 주세요!');puzzle('U');const say3=['어, 안에 별 가면이 또 있어요!','그 안에 세모 가면까지 있어요!'];
   for(let k=2;k>=0;k--){const b=K[k];b.classList.add('grab');await live(new Promise(res=>{let d=null;const off=()=>{b.onpointerdown=b.onpointermove=b.onpointerup=b.onclick=null;res()};
       b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);d=pt(e);snd.chalk()};b.onpointermove=e=>{if(!d)return;const p=pt(e),x=p[0]-d[0],y=p[1]-d[1],m=Math.hypot(x,y);b.style.transform=`translate(${x*.55}px,${y*.55}px) rotate(${x*.06}deg)`;hd.style.transform=`translate(${x*.05}px,${y*.03}px)`;if(m>150)off()};b.onpointerup=b.onpointercancel=()=>{d=null;b.style.transform=hd.style.transform=''};b.onclick=e=>{if(e.detail===0)off()}}));
@@ -535,7 +550,7 @@ function result(){const N=near(),W=S.pick===1,got=(W?3:0)+(N?2:0);S.busy=false;b
 
 const STEPS=[title,scene1,scene2,scene3,scene4,scene5,scene6,scene7,result];
 /* 그림을 모두 받은 뒤 시작 */
-const ALL='desk m_coin bg_village bg_bakery bg_island bg_office me me_side shop baker_side thief runner sailor hood hoodjar hoodjar_face moon reveal mask_diamond mask_oval bread jar coin bag tag lens m_circle m_tri m_square m_hex m_moon m_diamond m_oval m_star m_flower m_drop sus_sailor sus_clerk sus_moon sus_shop board1160x550 board1160x640 hood_face m_book key thread strip who_230 who_280 sign740 sign800 logo floor note talk board410x350 board410x265 board410x435 board700x660 chip_210 chip_230 chip_280 chip_290 chip_310 chip_420  red_230  red_270  btn_red btn_ochre result post line foot_on foot_off'.split(/\s+/);
+const ALL='runner2 door maskcard h_baker_side h_sailor h_hood h_moon h_door h_chip h_maskcard desk m_coin bg_village bg_bakery bg_island bg_office me me_side shop baker_side thief runner sailor hood hoodjar hoodjar_face moon reveal mask_diamond mask_oval bread jar coin bag tag lens m_circle m_tri m_square m_hex m_moon m_diamond m_oval m_star m_flower m_drop sus_sailor sus_clerk sus_moon sus_shop board1160x550 board1160x640 hood_face m_book key thread strip who_230 who_280 sign740 sign800 logo floor note talk board410x350 board410x265 board410x435 board700x660 chip_210 chip_230 chip_280 chip_290 chip_310 chip_420  red_230  red_270  btn_red btn_ochre result post line foot_on foot_off'.split(/\s+/);
 $('#sound').style.backgroundImage=$('#back').style.backgroundImage=`url(${src('tag')})`;
 const ld=add(scene,'span','t c',{left:960,top:540,fontSize:32,color:'var(--lite)'},'마을로 가는 중');
 let done=0;Promise.all([...ALL.map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>{ld.textContent=`마을로 가는 중 ${Math.round(++done/ALL.length*100)}%`;r()};i.src=src(n)})),Promise.race([document.fonts.load('700 24px '+FONT,'가면 마을의 사라진 코인'),wait(3000)]).catch(()=>{})]).then(()=>{Object.assign(S,history.state?.S);show(history.state?.step||0)});
