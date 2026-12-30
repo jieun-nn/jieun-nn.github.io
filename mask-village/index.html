@@ -85,7 +85,7 @@ button:focus-visible{outline:0}.kb button:focus-visible{outline:4px dashed #B23A
 .cl{position:absolute;left:0;right:0;top:449px;height:72px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:24px;color:var(--cream)}.cl span{color:var(--chalk);font-size:22px;margin-right:12px}.cl b{font-weight:inherit;margin-right:22px}.cl b:last-child{margin-right:0}#stage .cl img{position:static;width:44px;height:36px;object-fit:contain}.hud{z-index:2}
 .tally{display:flex;align-items:center;justify-content:center;gap:14px;pointer-events:none;font-size:33px;color:var(--cream)}.tally span{margin-right:12px}.tally i{width:64px;height:64px;border-radius:50%;border:3px dashed rgba(123,94,73,.55);display:grid;place-items:center;font-style:normal;font-size:31px;color:var(--chalk)}.tally i.on{border:3px solid #E4A456;background:#F0E0BE;animation:pop .3s both}#stage .tally img{position:static;width:44px;height:44px;object-fit:contain}
 #hint{z-index:3}#scene>.drop{z-index:2}#trail{z-index:3}.dim{pointer-events:none;position:absolute;inset:0;background:rgba(36,24,32,.7);-webkit-mask:radial-gradient(circle at var(--x) var(--y),transparent 79px,#000 82px);mask:radial-gradient(circle at var(--x) var(--y),transparent 79px,#000 82px);animation:foot .6s both}
-.clue{cursor:pointer}.clue:hover .aim{animation:none;filter:brightness(1.06) drop-shadow(0 0 8px #FFE08A)}#stage .clue.got .aim{display:none}@keyframes shine{0%,100%{opacity:1;transform:scale(1.05)}50%{opacity:.62;transform:none}}.clue .aim,.aim.cn{animation:shine 1.2s ease-in-out infinite}.aim.cn.on{animation:none;transform:scale(1.12)}.clue.got{pointer-events:none}
+.clue{cursor:pointer}.clue:hover .aim{animation:none;filter:brightness(1.06) drop-shadow(0 0 8px #FFE08A)}#stage .clue.got .aim{display:none}@keyframes shine{0%,100%{opacity:1;transform:scale(1.05)}50%{opacity:.62;transform:none}}.clue .aim,.aim.cn{animation:shine 1.2s ease-in-out infinite}.aim.cn.on{animation:none;transform:scale(1.12)}.aim.tg.on{transform:scale(1.05,1.14)}.panel.tg{transition:scale .15s}.panel.tg.on{scale:1.05}.clue.got{pointer-events:none}
 .person{cursor:pointer;border-radius:30px}.person:hover{background:radial-gradient(closest-side,rgba(251,241,220,.5),rgba(251,241,220,0))}
 .tagb{background:center/100% 100% no-repeat;animation:sway 1.6s ease-in-out infinite}.tagb.still{animation:none;cursor:default}
 .keyonly:not(:focus-visible){opacity:0;pointer-events:none}
@@ -96,7 +96,7 @@ button:focus-visible{outline:0}.kb button:focus-visible{outline:4px dashed #B23A
 #shade.on{opacity:.42;pointer-events:auto}
 #sound{left:1768px;top:32px;width:116px;height:40px;font-size:20px;z-index:7}
 #vol{position:absolute;inset:0;z-index:6}.vol{position:absolute;height:44px;appearance:none;-webkit-appearance:none;background:linear-gradient(#B23A1E,#B23A1E) 0 50%/var(--p) 8px no-repeat,linear-gradient(#D9C4A0,#D9C4A0) 0 50%/100% 8px no-repeat;cursor:pointer;touch-action:none}
-.vol::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:40px;background:url(assets/coin.webp?v=39) center/contain no-repeat}.vol::-moz-range-thumb{width:42px;height:40px;border:0;border-radius:0;background:url(assets/coin.webp?v=39) center/contain no-repeat}
+.vol::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:40px;background:url(assets/coin.webp?v=40) center/contain no-repeat}.vol::-moz-range-thumb{width:42px;height:40px;border:0;border-radius:0;background:url(assets/coin.webp?v=40) center/contain no-repeat}
 .vol:focus{outline:0}.kb .vol:focus-visible{outline:4px dashed #B23A1E;outline-offset:2px;border-radius:10px}.voln{position:absolute;width:44px;height:44px;display:grid;place-items:center;font-size:26px;color:var(--cream)}
 #turn{display:none}
 @media (orientation:portrait) and (max-width:700px){#turn{display:block;position:fixed;left:0;right:0;bottom:12vh;text-align:center;color:var(--lite);font-size:20px}}
@@ -118,7 +118,7 @@ const raw=ms=>new Promise(r=>setTimeout(r,calm?Math.min(ms,120):ms));
 let run=0; // 장면이 바뀌면 이전 장면의 남은 동작은 멈춤
 const live=p=>{const r=run;return new Promise(ok=>p.then(v=>{if(r===run)ok(v)}))};
 const wait=ms=>live(raw(ms));
-const src=n=>`assets/${n}.webp?v=39`;
+const src=n=>`assets/${n}.webp?v=40`;
 const FONT=getComputedStyle(document.documentElement).getPropertyValue('--font');
 const fit=()=>{const d=document.documentElement,s=Math.min(d.clientWidth/1920,d.clientHeight/1080);stage.style.transform=`scale(${s}) translate(-50%,-50%)`};
 addEventListener('resize',fit);fit();
@@ -344,11 +344,11 @@ const trace=(paths,lay,names,tags)=>live(new Promise(res=>{const G=paths.map(cur
   const h=things(0,0,120,150,'돋보기로 발자국 따라가기');h.className='grab';img(h,'lens',20,10,84,140);h.style.zIndex=4;const vis=[];
   const draw=()=>{const p=N[b][i];h.style.left=p[0]-56+'px';h.style.top=p[1]-46+'px';if(Math.abs(i-last)>=4){last=i;snd.step()}
     vis.forEach(e=>e.remove());vis.length=0;for(let k=10;k<i;k+=4){const a=N[b][k],c=N[b][k+1]||a,z=N[b][k-1],r=Math.atan2(c[1]-z[1],c[0]-z[0]),s=(k/4|0)%2?8:-8,e=document.createElementNS(NS,'g');e.setAttribute('transform',`translate(${a[0]-Math.sin(r)*s} ${a[1]+Math.cos(r)*s}) rotate(${r*57.3})`);e.innerHTML='<ellipse cx="4" rx="7.5" ry="4.3" fill="#B8371B"/><ellipse cx="-8.5" rx="3.6" ry="3.2" fill="#B8371B"/>';lay.append(e);vis.push(e)}};
-  const D=(k,j,p)=>Math.hypot(N[k][j][0]-p[0],N[k][j][1]-p[1]);const done=()=>{if(fin)return;fin=true;clearInterval(cue);K.forEach(k=>{k.halo.remove();k.remove()});h.remove();res(b)};
+  const D=(k,j,p)=>Math.hypot(N[k][j][0]-p[0],N[k][j][1]-p[1]);const done=()=>{if(fin)return;fin=true;clearInterval(cue);K.forEach((k,j)=>{k.nod?.forEach(n=>n.cancel());tags[j].classList.remove('tg','on');k.halo.remove();k.remove()});h.remove();res(b)};
   const move=p=>{for(let t=0;t<40;t++){let m=D(b,i,p),B=b,I=i;for(const k of i<22?[0,1]:[b])for(let j=Math.max(8,i-4);j<=Math.min(N[k].length-1,i+6);j++){const q=D(k,j,p);if(q<m-.5){m=q;B=k;I=j}}if(B===b&&I===i)break;b=B;i=I}draw();if(i>=N[b].length*.82)done()};
   h.onpointerdown=e=>{e.preventDefault();h.setPointerCapture(e.pointerId);on=true};h.onpointermove=e=>{if(on&&!S.busy&&!fin)move(pt(e))};h.onpointerup=h.onpointercancel=()=>on=false;
   /* 간판을 누르면 돋보기가 그쪽 발자국을 스스로 따라간다 */
-  const K=names.map((n,k)=>{const g=tags[k],q=things(parseFloat(g.style.left)-8,parseFloat(g.style.top)-8,296,76,n+' 발자국 따라가기');q.className='zone';const a=aim(g,'chip',280,60);q.halo=a;lit(q,a);q.onclick=async()=>{if(S.busy||fin)return;S.busy=true;on=false;snd.knock();hop(g);while(i>14&&b!==k){i=Math.max(14,i-3);draw();await wait(16)}b=k;for(;i<N[k].length-4;i+=2){draw();await wait(24)}done()};return q});draw();const r0=run,cue=setInterval(()=>{if(r0!==run)return clearInterval(cue);if(!on&&!calm&&i<18)h.animate([{transform:'none'},{transform:'translateY(-34px)',offset:.45},{transform:'none'}],{duration:900,easing:'ease-in-out'})},2400)}));
+  const K=names.map((n,k)=>{const g=tags[k],q=things(parseFloat(g.style.left)-8,parseFloat(g.style.top)-8,296,76,n+' 발자국 따라가기');q.className='zone';const a=aim(g,'chip',280,60,34);a.classList.add('cn','tg');a.style.animationDelay=k*-.6+'s';g.classList.add('tg');q.halo=a;lit(q,a,g);if(!calm)q.nod=[a,g].map(e=>e.animate([{translate:'0 0'},{translate:'0 -10px',offset:.12},{translate:'0 0',offset:.24},{translate:'0 0'}],{duration:2400,delay:k*600,iterations:Infinity,easing:'ease-in-out'}));q.onclick=async()=>{if(S.busy||fin)return;S.busy=true;on=false;snd.knock();q.nod?.forEach(n=>n.cancel());hop(g);while(i>14&&b!==k){i=Math.max(14,i-3);draw();await wait(16)}b=k;for(;i<N[k].length-4;i+=2){draw();await wait(24)}done()};return q});draw();const r0=run,cue=setInterval(()=>{if(r0!==run)return clearInterval(cue);if(!on&&!calm&&i<18)h.animate([{transform:'none'},{transform:'translateY(-34px)',offset:.45},{transform:'none'}],{duration:900,easing:'ease-in-out'})},2400)}));
 
 /* 0. 시작 */
 const COME=[[1535,903],[1250,908],[980,908],[725,903]]; // 빵집 주인 앞까지 걸어가는 길
