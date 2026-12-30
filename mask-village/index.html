@@ -96,7 +96,7 @@ button:focus-visible{outline:0}.kb button:focus-visible{outline:4px dashed #B23A
 #shade.on{opacity:.42;pointer-events:auto}
 #sound{left:1768px;top:32px;width:116px;height:40px;font-size:20px;z-index:7}
 #vol{position:absolute;inset:0;z-index:6}.vol{position:absolute;height:44px;appearance:none;-webkit-appearance:none;background:linear-gradient(#B23A1E,#B23A1E) 0 50%/var(--p) 8px no-repeat,linear-gradient(#D9C4A0,#D9C4A0) 0 50%/100% 8px no-repeat;cursor:pointer;touch-action:none}
-.vol::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:40px;background:url(assets/coin.webp?v=38) center/contain no-repeat}.vol::-moz-range-thumb{width:42px;height:40px;border:0;border-radius:0;background:url(assets/coin.webp?v=38) center/contain no-repeat}
+.vol::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:40px;background:url(assets/coin.webp?v=39) center/contain no-repeat}.vol::-moz-range-thumb{width:42px;height:40px;border:0;border-radius:0;background:url(assets/coin.webp?v=39) center/contain no-repeat}
 .vol:focus{outline:0}.kb .vol:focus-visible{outline:4px dashed #B23A1E;outline-offset:2px;border-radius:10px}.voln{position:absolute;width:44px;height:44px;display:grid;place-items:center;font-size:26px;color:var(--cream)}
 #turn{display:none}
 @media (orientation:portrait) and (max-width:700px){#turn{display:block;position:fixed;left:0;right:0;bottom:12vh;text-align:center;color:var(--lite);font-size:20px}}
@@ -118,7 +118,7 @@ const raw=ms=>new Promise(r=>setTimeout(r,calm?Math.min(ms,120):ms));
 let run=0; // 장면이 바뀌면 이전 장면의 남은 동작은 멈춤
 const live=p=>{const r=run;return new Promise(ok=>p.then(v=>{if(r===run)ok(v)}))};
 const wait=ms=>live(raw(ms));
-const src=n=>`assets/${n}.webp?v=38`;
+const src=n=>`assets/${n}.webp?v=39`;
 const FONT=getComputedStyle(document.documentElement).getPropertyValue('--font');
 const fit=()=>{const d=document.documentElement,s=Math.min(d.clientWidth/1920,d.clientHeight/1080);stage.style.transform=`scale(${s}) translate(-50%,-50%)`};
 addEventListener('resize',fit);fit();
