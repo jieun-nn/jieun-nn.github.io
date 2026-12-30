@@ -469,23 +469,24 @@ async function scene4(){base('bg_island');S.busy=true;const lay=layer();
 
 /* 5. 환전소: 섞인 코인을 골라 보고, 지나온 길을 다시 잇는다 */
 const SIX=[[590,806],[640,850],[696,884],[1166,884],[1222,850],[1272,806]];
-const lb=(cx,a,b)=>{const q=panel(scene,'chip_310',cx-155,946,310,86,'pop');txt(q,a,155,31,24,'var(--cream)','c');txt(q,b,155,58,18,'var(--chalk)','c')},lost=()=>lb(857,`코인 ${near()?1:2}개는 놓쳤어요`,'섞여서 어느 것인지 몰라요');
+const lb=(cx,a,b)=>{const q=panel(scene,'chip_310',cx-155,946,310,86,'pop');txt(q,a,155,31,24,'var(--cream)','c');txt(q,b,155,58,18,'var(--chalk)','c')},lost=()=>lb(857,'2개가 섞여 버렸어요','어느 것인지 알 수 없어요');
 const hall=()=>{base('bg_office');};
 const us=()=>{pal(240,452,468,true);chat(1397,412,510,true)};
 /* 도둑은 항아리를 두 손으로 안고 있다. 훔친 코인은 두 손에 하나씩 쥐고 있다 */
 const HAND=[[846,740],[1020,740]],MOUTH=[942,624];
 const thief=()=>{shadow(scene,857,889,218,70);const h=img(scene,'hoodjar',804,326,312,600,'mug','육각 가면을 쓰고 섞는 항아리를 안은 사람');return h};
-async function scene5(){hall();us();S.busy=true;const jar=thief();jar.style.transformOrigin='50% 96%';const N=near(),hot=[coin(scene,...HAND[0])],drop=coin(scene,...HAND[1]);if(!N)hot.push(drop);trail(3);sign(800,N?'바짝 쫓아와서, 코인을 다 숨기기 전에 만났어요':'조금 늦었어요. 코인을 모두 숨기려고 해요','도둑이 환전소에 왔어요');
-  const mix=SIX.slice(0,6-hot.length).map(p=>coin(scene,...p));await wait(500);
-  await talk(['me','도둑이 여러 코인을 섞는 항아리를 들고 왔어요.<br>훔친 코인에서 <b>눈을 떼지 마세요!</b>']);
-  if(N){sign(800,'깜짝 놀란 도둑이 코인을 떨어뜨렸어요','코인 1개를 되찾았어요!');shake(jar);await fly(drop,1408,540,900,190);snd.coin();await wait(1100);drop.remove();sign(800,'남은 1개는 항아리에 숨기려고 해요','훔친 코인을 잘 보세요!')}
+async function scene5(){hall();us();S.busy=true;const jar=thief();jar.style.transformOrigin='50% 96%';const N=near(),qm=[],hot=HAND.map(p=>coin(scene,...p));trail(3);sign(800,N?'바짝 쫓아와서, 돈으로 바꾸기 전에 만났어요':'조금 늦었어요. 벌써 돈으로 바꾸려고 해요','도둑이 환전소에 왔어요');
+  const mix=SIX.slice(0,4).map(p=>coin(scene,...p));await wait(500);
+  await talk(['me','도둑이 여러 코인을 섞는 항아리를 들고 왔어요.<br>훔친 <b>2개</b>에서 눈을 떼지 마세요!']);
+  sign(800,'도둑이 훔친 2개를 항아리에 숨기려고 해요','훔친 코인 2개를 잘 보세요!');
   hot.forEach(c=>c.classList.add('glow'));await wait(500);for(const c of hot){await fly(c,...MOUTH,900,150);c.style.opacity=0}await Promise.all(mix.map((c,i)=>wait(i*130).then(()=>fly(c,...MOUTH,520,150)).then(()=>c.style.opacity=0)));hot.forEach(c=>c.classList.remove('glow'));
   if(!calm)await live(jar.animate([0,-3,3,-3,3,-3,3,0].map(d=>({transform:`translateY(${d?-10:0}px) rotate(${d}deg)`})),{duration:1100}).finished);
   const all=[...hot,...mix];await Promise.all(all.map((c,i)=>wait(i*110).then(()=>{c.style.opacity=1;return fly(c,...SIX[(i+3)%6],600,170)})));
   for(let k=0;k<4;k++){const a=all[k],b=all[(k+3)%6],p=[a.style.left,a.style.top].map(parseFloat),q=[b.style.left,b.style.top].map(parseFloat);await Promise.all([fly(a,...q,330,90),fly(b,...p,330,20)])}
-  sign(800,'똑같은 코인이 6개나 쏟아졌어요','훔친 코인을 골라 보세요');S.busy=false;const cb=[];const pk=await live(new Promise(res=>all.forEach(c=>{c.classList.add('glow');const b=things(parseFloat(c.style.left)-8,parseFloat(c.style.top)-8,74,70,'코인 고르기');b.className='person';b.onclick=()=>res(c);cb.push(b)})));
-  S.busy=true;cb.forEach(b=>b.remove());all.forEach(c=>c.classList.remove('glow'));hop(pk,60);snd.knock();const qm=txt(scene,'?',parseFloat(pk.style.left)+29,parseFloat(pk.style.top)-26,56,'#B8371B','c');qm.style.textShadow='0 0 6px #FBF1DC,0 0 6px #FBF1DC,0 0 6px #FBF1DC';await wait(900);lost();sign(800,'한번 섞이면 모두 똑같아 보여요','맞는지 아무도 알 수 없어요');
-  await talk(['me','이게 맞을까요…? 섞이고 나면<br>누구 코인인지 아무도 몰라요.'],['baker',N?'그래도 1개는 되찾았으니 다행일세!<br>이제 저 사람이 누구인지 밝혀 보게.':'두 개를 다 넣어 버리다니…<br>저 사람이 도둑이라는 거라도 밝혀 보게.']);qm.remove();
+  sign(800,'똑같은 코인이 6개나 쏟아졌어요','훔친 코인 2개를 골라 보세요');S.busy=false;const cb=[],pk=[];await live(new Promise(res=>all.forEach(c=>{c.classList.add('glow');const b=things(parseFloat(c.style.left)-8,parseFloat(c.style.top)-8,74,70,'코인 고르기');b.className='person';
+    b.onclick=()=>{if(pk.length>1)return;b.remove();pk.push(c);c.classList.remove('glow');hop(c,60);snd.knock();const m=txt(scene,'?',parseFloat(c.style.left)+29,parseFloat(c.style.top)-26,56,'#B8371B','c');m.style.textShadow='0 0 6px #FBF1DC,0 0 6px #FBF1DC,0 0 6px #FBF1DC';qm.push(m);if(pk.length>1)res();else sub('1개를 골랐어요. 하나 더 골라 보세요')};cb.push(b)})));
+  S.busy=true;cb.forEach(b=>b.remove());all.forEach(c=>c.classList.remove('glow'));await wait(900);lost();sign(800,'한번 섞이면 모두 똑같아 보여요','맞는지 아무도 알 수 없어요');
+  await talk(['me','이 2개가 맞을까요…? 섞이고 나면<br>누구 코인인지 아무도 몰라요.'],['baker',N?'코인은 못 가려도 <b>사람</b>은 찾을 수 있네!<br>누구인지 밝혀서 2개를 돌려받으세.':'이런, 벌써 2개를 돈으로 바꿨군!<br>누구인지라도 어서 밝혀 보게.']);qm.forEach(m=>m.remove());
   await chapter('환전소에서',['m_hex','지금 쓴 가면',0,'진짜 얼굴'],'육각 가면은 누구일까요?','거스름돈과 시간으로 찾아낸 가면들을<br><b>순서대로 이어</b> 보세요.','가면 놓아 보기');sign(800,'훔칠 때부터 지금까지 쓴 가면을 차례로 놓으세요','도둑은 어떤 가면을 거쳐 왔을까요?');scene.querySelectorAll('img[data-who]').forEach(e=>{e.previousSibling.remove();e.remove()});all.forEach(c=>c.remove());hero(420,412,510);const q=panel(scene,'board700x660',1184,218,700,736,'pop side hush');$('#trail')?.remove();txt(q,'코인이 지나온 길',350,64,36,'var(--sand)','c');img(q,'line',54,98,592,5);
   const X=[114.5,271.5,428.5,585.5],cap=['빵집 주인','훔친 가면','거스름돈 가면','섬에서 쓴 가면'];X.forEach((x,i)=>{add(q,'div','slot',{left:x-50,top:134});txt(q,cap[i],x,262,19,'var(--chalk)','c');if(i)txt(q,'→',x-78.5,184,30,'var(--cream)','c')});img(q,'m_circle',X[0]-42,142,84,84);img(q,'line',54,296,592,5);txt(q,'끌어다 놓거나 눌러서 채워요',350,324,20,'var(--chalk)','c');
   const M=[['m_flower','꽃'],['m_star','별'],['m_square','네모'],['m_hex','육각'],['m_tri','세모'],['m_moon','달']],ans=[4,1,3],put=[null,null,null];puzzle('F');
@@ -501,35 +502,35 @@ async function scene5(){hall();us();S.busy=true;const jar=thief();jar.style.tran
   await card(4,'증거가 이어지면 한 사람으로 묶어요',q=>{[['m_tri',200,'훔친 가면'],['m_star',400,'거스름돈 가면'],['m_hex',600,'섬에서 쓴 가면']].forEach(([m,x,a])=>mk(q,m,x,200,108,a));arrow(q,700,205,800,205);add(q,'div','slot',{left:852,top:146,width:108,height:108});txt(q,'?',906,200,52,'var(--sand)','c');txt(q,'같은 사람',906,280,25,'var(--cream)','c')},'세모와 별은 <b>거스름돈</b>으로, 별과 육각은 <b>시간과 개수</b>로 이어져요.',[['m_hex','가면 묶기','지갑 클러스터링','한 사람의 지갑을 찾아 묶어요'],['jar','섞는 항아리','믹서','누구 코인인지 모르게 섞어요']],'가면 벗기러 가기');go(6)}
 
 /* 6. 겹겹이 쓴 가면을 직접 벗긴다 */
-async function scene6(){hall();far(us).classList.add('solo');S.busy=true;SIX.forEach(p=>coin(scene,...p));const hd=thief();trail(3);sign(800,'장부에는 가면만 있고 이름은 없어요','저 사람의 이름을 누가 알까요?');await wait(600);
+async function scene6(){hall();far(us).classList.add('solo');S.busy=true;SIX.filter((_,i)=>near()||i%3).forEach(p=>coin(scene,...p));const hd=thief();trail(3);sign(800,'장부에는 가면만 있고 이름은 없어요','저 사람의 이름을 누가 알까요?');await wait(600);
   for(;;){const a=await say1('baker','저 사람이 누구인지<br>누구에게 물어보면 될까?',['망토 가게 주인','환전소 직원','섬 사람들']);if(a===1)break;await oops(a?['moon','글쎄요, 여기선 다들 가면을 써서<br>이름은 서로 몰라요.']:['shop','저는 가면만 봤지, 이름은 묻지 않았어요.'])}
   guest='desk';await talk(['me','저 사람이 누구인지<br>혹시 알고 계세요?'],['desk','저희는 코인을 돈으로 바꿔 드릴 때<br><b>신분증을 꼭 확인</b>해요. 누군지 알고 있죠!'],['baker','장부엔 없는 이름이 여기에는 있군!<br>그런데 자네는 <b>누구라고 생각하나?</b>']);guest=null;
   const U=lineup(['기회는 한 번! 남은 두 사람 중에서 고르세요','도둑은 누구일까요?'],[['thread','빨간 실'],['m_star','3시 10분에 떠남'],['m_hex','3시 13분에 섬 도착']],[0,'아무도 못 봤대요','2시 15분부터 섬에 있었어요']);puzzle('G');
   S.pick=await U.ask(async(i,c)=>{hop(c);return true});over2();await wait(500);
   await talk(['baker',S.pick===1?'우리 점원이? 그럴 리가 없네!<br>얼굴을 보기 전엔 못 믿어.':'우유 장수가? 매일 아침 보는 사이인데…<br>어서 얼굴을 확인해 보세.']);await U.shut();
   const dark=add(scene,'div','',{position:'absolute',left:927,top:350,width:96,height:108,borderRadius:'46%',background:'#4B3524'});
-  const K=[['m_tri','세모',112],['m_hex','육각',108]].map(([m,n,z])=>{const b=things(975-z/2,404-z/2,z,z,n+' 가면 벗기기');img(b,m,0,0,z,z);if(m!=='m_hex')b.style.visibility='hidden';return b});
-  sign(800,'육각 가면을 잡고 휙 당겨 보세요','가면을 벗겨 주세요!');puzzle('U');const say3=['어, 안에 세모 가면이 또 있어요!'];
-  for(let k=1;k>=0;k--){const b=K[k];b.classList.add('grab');await live(new Promise(res=>{let d=null;const off=()=>{b.onpointerdown=b.onpointermove=b.onpointerup=b.onclick=null;res()};
+  const K=[['m_tri','세모',112],['m_star','별',118],['m_hex','육각',108]].map(([m,n,z])=>{const b=things(975-z/2,404-z/2,z,z,n+' 가면 벗기기');img(b,m,0,0,z,z);if(m!=='m_hex')b.style.visibility='hidden';return b});
+  sign(800,'육각 가면을 잡고 휙 당겨 보세요','가면을 벗겨 주세요!');puzzle('U');const say3=['어, 안에 별 가면이 또 있어요!','그 안에 세모 가면까지 있어요!'];
+  for(let k=2;k>=0;k--){const b=K[k];b.classList.add('grab');await live(new Promise(res=>{let d=null;const off=()=>{b.onpointerdown=b.onpointermove=b.onpointerup=b.onclick=null;res()};
       b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);d=pt(e);snd.chalk()};b.onpointermove=e=>{if(!d)return;const p=pt(e),x=p[0]-d[0],y=p[1]-d[1],m=Math.hypot(x,y);b.style.transform=`translate(${x*.55}px,${y*.55}px) rotate(${x*.06}deg)`;hd.style.transform=`translate(${x*.05}px,${y*.03}px)`;if(m>150)off()};b.onpointerup=b.onpointercancel=()=>{d=null;b.style.transform=hd.style.transform=''};b.onclick=e=>{if(e.detail===0)off()}}));
-    b.classList.remove('grab');if(!k){hd.src=src('hoodjar_face');hd.alt='두건 속 빵집 점원의 얼굴';dark.remove();trail(4,true);sign(800,'세모 가면 뒤에 숨은 얼굴은','빵집 점원이잖아요!')}if(k)K[k-1].style.visibility='';snd.knock();snd.coin();hd.style.transform='';shake(hd);const dx=[150,-120][k],side=Math.sign(dx);b.style.transform='';if(!calm)await live(b.animate([{transform:'translateY(-60px)'},{transform:`translate(${dx*.7}px,-190px) rotate(${side*200}deg)`,offset:.45},{transform:`translate(${dx}px,480px) rotate(${side*380}deg)`}],{duration:760,easing:'ease-in',fill:'forwards'}).finished);else b.remove();if(k)sub(say3[1-k]);await wait(250)}
+    b.classList.remove('grab');if(!k){hd.src=src('hoodjar_face');hd.alt='두건 속 빵집 점원의 얼굴';dark.remove();trail(4,true);sign(800,'세모 가면 뒤에 숨은 얼굴은','빵집 점원이잖아요!')}if(k)K[k-1].style.visibility='';snd.knock();snd.coin();hd.style.transform='';shake(hd);const dx=[15,-120,150][k],side=Math.sign(dx);b.style.transform='';if(!calm)await live(b.animate([{transform:'translateY(-60px)'},{transform:`translate(${dx*.7}px,-190px) rotate(${side*200}deg)`,offset:.45},{transform:`translate(${dx}px,480px) rotate(${side*380}deg)`}],{duration:760,easing:'ease-in',fill:'forwards'}).finished);else b.remove();if(k)sub(say3[2-k]);await wait(250)}
   over2();snd.yes();await wait(1500);go(7)}
 
 /* 7. 가면을 벗다 */
-async function scene7(){base('bg_office');S.busy=true;trail(4);const N=near(),W=S.pick===1;shadow(scene,857,860,218,60);img(scene,'reveal',847,270,226,628,'','가면을 벗은 빵집 점원');pal(505,420,474,true);chat(1105,385,512,true);
+async function scene7(){base('bg_office');S.busy=true;trail(4);const N=near(),W=S.pick===1;shadow(scene,857,860,218,60);img(scene,'reveal',847,270,226,628,'','가면을 벗은 빵집 점원');shadow(scene,768,884,66,16);img(scene,'m_star',768,832,64,64).style.rotate='-14deg';pal(505,420,474,true);chat(1105,385,512,true);
   sign(800,'세모, 별, 육각 가면 뒤의 얼굴','도둑은 빵집 점원이었어요');await wait(1000);
-  await talk(['baker',W?'자네 말이 맞았군…<br>내가 제일 믿던 우리 <b>점원</b>이라니.':'우유 장수가 아니라…<br>내가 제일 믿던 우리 <b>점원</b>이라니!'],['clerk','죄송해요. 급한 빚이 있어서 그만…<br>모자란 코인은 일해서 꼭 갚을게요.'],['me','얼굴은 세 번이나 숨겼지만,<br><b>코인이 지나온 길은 장부에 다 남았어요.</b>'],
+  await talk(['baker',W?'자네 말이 맞았군…<br>내가 제일 믿던 우리 <b>점원</b>이라니.':'우유 장수가 아니라…<br>내가 제일 믿던 우리 <b>점원</b>이라니!'],['clerk','죄송해요. 급한 빚이 있어서 그만…<br>'+(N?'항아리에 섞은 <b>2개는 돌려드릴게요.</b>':'이미 써 버린 2개는 일해서 꼭 갚을게요.')],['me','얼굴은 세 번이나 숨겼지만,<br><b>코인이 지나온 길은 장부에 다 남았어요.</b>'],
     ['baker','가면이 잘못은 아니야. 여기선 누구나 쓰니까.<br><b>남의 코인을 훔친 게 잘못이지.</b>'],
     ['shop',W?'추적반이 범인까지 맞혔으니 믿을게요.<br>망토를 돌려받고 <b>3코인을 내드리죠.</b>':'추적반도 범인을 잘못 짚으셨잖아요.<br>망토 값은 더 알아보고 돌려드릴게요.'],
-    ['baker',W?'이만하면 내일 축제는 열 수 있겠어!<br>우선 빵부터 같이 굽세.':'…빚 이야기는 천천히 듣지.<br>우선 내일 축제 빵부터 같이 굽세.']);go(8)}
+    ['baker',W?(N?'5개를 모두 찾았으니 축제를 열 수 있겠어!':'이만하면 내일 축제는 열 수 있겠어!')+'<br>우선 빵부터 같이 굽세.':'…빚 이야기는 천천히 듣지.<br>우선 내일 축제 빵부터 같이 굽세.']);go(8)}
 
 /* 8. 정리 */
-function result(){const N=near(),W=S.pick===1,got=(W?3:0)+(N?1:0);S.busy=false;base('bg_office');shadow(scene,212,889,218,70);img(scene,'reveal',205,290,230,640,'','가면을 벗은 빵집 점원');pal(428,452,468,true);chat(735,412,510,true);for(let c=0;c<got;c++)coin(scene,682,558-c*11);
-  const q=panel(scene,'board700x660',1134,176,700,736,'pop'),ti=got===4?'최고의 추적반이에요!':W?'범인을 맞혔어요!':'도둑의 얼굴을 밝혀냈어요!';
-  txt(q,ti,350,74,44,'var(--sand)','c');for(let i=0;i<5;i++){const c=img(q,'coin',205+i*60,116,52,49);if(i>=got)c.className='un'}txt(q,got?`코인 5개 중 ${got}개를 되찾았어요`:'코인을 되찾지 못했어요',350,194,26,'var(--cream)','c');
-  txt(q,got===4?'나머지 1개는 항아리에서 섞여 버렸어요':W?'더 빨리 쫓으면 1개를 더 찾을 수 있어요':N?'범인을 맞히면 3개를 더 찾을 수 있어요':'다시 하면 4개까지 찾을 수 있어요',350,227,20,'var(--chalk)','c');img(q,'line',54,256,592,5);
+function result(){const N=near(),W=S.pick===1,got=(W?3:0)+(N?2:0);S.busy=false;base('bg_office');shadow(scene,212,889,218,70);img(scene,'reveal',205,290,230,640,'','가면을 벗은 빵집 점원');shadow(scene,128,914,66,16);img(scene,'m_star',128,862,64,64).style.rotate='-14deg';pal(428,452,468,true);chat(735,412,510,true);for(let c=0;c<got;c++)coin(scene,682,558-c*11);
+  const q=panel(scene,'board700x660',1134,176,700,736,'pop'),ti=got===5?'최고의 추적반이에요!':W?'범인을 맞혔어요!':'도둑의 얼굴을 밝혀냈어요!';
+  txt(q,ti,350,74,44,'var(--sand)','c');for(let i=0;i<5;i++){const c=img(q,'coin',205+i*60,116,52,49);if(i>=got)c.className='un'}txt(q,got===5?'코인 5개를 모두 되찾았어요':got?`코인 5개 중 ${got}개를 되찾았어요`:'코인을 되찾지 못했어요',350,194,26,'var(--cream)','c');
+  txt(q,got===5?'망토 값 3개와 섞인 2개를 모두 돌려받았어요':W?'더 빨리 쫓으면 2개를 더 찾을 수 있어요':N?'범인을 맞히면 3개를 더 찾을 수 있어요':'다시 하면 5개를 모두 찾을 수 있어요',350,227,20,'var(--chalk)','c');img(q,'line',54,256,592,5);
   [['거스름돈 따라가기','체인지','m_tri','m_star'],['섬의 기록 맞추기','크로스체인 추적','m_star','m_hex'],['한 사람의 가면 묶기','지갑 클러스터링','m_tri','m_hex']].forEach(([a,b,m,n],i)=>{const c=294+i*60;img(q,m,72,c-23,46,46);img(q,n,126,c-23,46,46);txt(q,a,200,c,25,'var(--cream)');txt(q,b,632,c,22,'var(--sand)','r')});
-  img(q,'line',54,452,592,5);txt(q,`섞인 코인 ${N?1:2}개는 어떻게 찾을까요?`,350,487,25,'var(--cream)','c');txt(q,'강좌 「가상자산 추적과 분석」 6주차에서 배워요',350,521,20,'var(--chalk)','c');
+  img(q,'line',54,452,592,5);txt(q,'섞인 코인은 어떻게 알아볼까요?',350,487,25,'var(--cream)','c');txt(q,'강좌 「가상자산 추적과 분석」 6주차에서 배워요',350,521,20,'var(--chalk)','c');
   btn(q,'btn_red','강좌 보러 가기',141,557,206,58,()=>open(COURSE,'_blank','noopener')).focus({preventScroll:true});btn(q,'btn_ochre','처음부터 다시',363,557,196,58,()=>go(0),'dark');say(ti+' '+q.innerText)}
 
 const STEPS=[title,scene1,scene2,scene3,scene4,scene5,scene6,scene7,result];
