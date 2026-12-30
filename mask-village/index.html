@@ -85,7 +85,7 @@ button:focus-visible{outline:0}.kb button:focus-visible{outline:4px dashed #B23A
 .cl{position:absolute;left:0;right:0;top:449px;height:72px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:24px;color:var(--cream)}.cl span{color:var(--chalk);font-size:22px;margin-right:12px}.cl b{font-weight:inherit;margin-right:22px}.cl b:last-child{margin-right:0}#stage .cl img{position:static;width:44px;height:36px;object-fit:contain}.hud{z-index:2}
 .tally{display:flex;align-items:center;justify-content:center;gap:14px;pointer-events:none;font-size:33px;color:var(--cream)}.tally span{margin-right:12px}.tally i{width:64px;height:64px;border-radius:50%;border:3px dashed rgba(123,94,73,.55);display:grid;place-items:center;font-style:normal;font-size:31px;color:var(--chalk)}.tally i.on{border:3px solid #E4A456;background:#F0E0BE;animation:pop .3s both}#stage .tally img{position:static;width:44px;height:44px;object-fit:contain}
 #hint{z-index:3}#scene>.drop{z-index:2}#trail{z-index:3}.dim{pointer-events:none;position:absolute;inset:0;background:rgba(36,24,32,.7);-webkit-mask:radial-gradient(circle at var(--x) var(--y),transparent 79px,#000 82px);mask:radial-gradient(circle at var(--x) var(--y),transparent 79px,#000 82px);animation:foot .6s both}
-.clue{cursor:pointer}.clue:hover{filter:drop-shadow(0 0 8px #FBF1DC)}.clue.got{pointer-events:none}
+.clue{cursor:pointer}.clue:hover .aim{animation:none;filter:brightness(1.06) drop-shadow(0 0 8px #FFE08A)}#stage .clue.got .aim{display:none}@keyframes shine{0%,100%{opacity:1;transform:scale(1.05)}50%{opacity:.62;transform:none}}.clue .aim,.aim.cn{animation:shine 1.2s ease-in-out infinite}.aim.cn.on{animation:none;transform:scale(1.12)}.clue.got{pointer-events:none}
 .person{cursor:pointer;border-radius:30px}.person:hover{background:radial-gradient(closest-side,rgba(251,241,220,.5),rgba(251,241,220,0))}
 .tagb{background:center/100% 100% no-repeat;animation:sway 1.6s ease-in-out infinite}.tagb.still{animation:none;cursor:default}
 .keyonly:not(:focus-visible){opacity:0;pointer-events:none}
@@ -96,7 +96,7 @@ button:focus-visible{outline:0}.kb button:focus-visible{outline:4px dashed #B23A
 #shade.on{opacity:.42;pointer-events:auto}
 #sound{left:1768px;top:32px;width:116px;height:40px;font-size:20px;z-index:7}
 #vol{position:absolute;inset:0;z-index:6}.vol{position:absolute;height:44px;appearance:none;-webkit-appearance:none;background:linear-gradient(#B23A1E,#B23A1E) 0 50%/var(--p) 8px no-repeat,linear-gradient(#D9C4A0,#D9C4A0) 0 50%/100% 8px no-repeat;cursor:pointer;touch-action:none}
-.vol::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:40px;background:url(assets/coin.webp?v=37) center/contain no-repeat}.vol::-moz-range-thumb{width:42px;height:40px;border:0;border-radius:0;background:url(assets/coin.webp?v=37) center/contain no-repeat}
+.vol::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:40px;background:url(assets/coin.webp?v=38) center/contain no-repeat}.vol::-moz-range-thumb{width:42px;height:40px;border:0;border-radius:0;background:url(assets/coin.webp?v=38) center/contain no-repeat}
 .vol:focus{outline:0}.kb .vol:focus-visible{outline:4px dashed #B23A1E;outline-offset:2px;border-radius:10px}.voln{position:absolute;width:44px;height:44px;display:grid;place-items:center;font-size:26px;color:var(--cream)}
 #turn{display:none}
 @media (orientation:portrait) and (max-width:700px){#turn{display:block;position:fixed;left:0;right:0;bottom:12vh;text-align:center;color:var(--lite);font-size:20px}}
@@ -118,7 +118,7 @@ const raw=ms=>new Promise(r=>setTimeout(r,calm?Math.min(ms,120):ms));
 let run=0; // 장면이 바뀌면 이전 장면의 남은 동작은 멈춤
 const live=p=>{const r=run;return new Promise(ok=>p.then(v=>{if(r===run)ok(v)}))};
 const wait=ms=>live(raw(ms));
-const src=n=>`assets/${n}.webp?v=37`;
+const src=n=>`assets/${n}.webp?v=38`;
 const FONT=getComputedStyle(document.documentElement).getPropertyValue('--font');
 const fit=()=>{const d=document.documentElement,s=Math.min(d.clientWidth/1920,d.clientHeight/1080);stage.style.transform=`scale(${s}) translate(-50%,-50%)`};
 addEventListener('resize',fit);fit();
@@ -315,7 +315,7 @@ const hop=(e,h=26)=>calm||e.animate([{transform:'none'},{transform:`translateY(-
 const shake=e=>calm||e.animate([0,-12,12,-9,9,-4,0].map(d=>({transform:`translateX(${d}px)`})),{duration:480});
 /* 물건을 집어 zones 중 한 곳에 놓기. 끌어도 되고, 물건을 누른 뒤 놓을 곳을 눌러도 된다 */
 /* 누를 곳은 그림 둘레에 붓으로 칠한 밝은 테두리(h_*)로 알려 준다 */
-const aim=(e,n,w,h)=>{const s=e.previousElementSibling?.classList.contains('sh')?e.previousElementSibling:e,a=img(e.parentNode,'h_'+n,parseFloat(e.style.left)-22,parseFloat(e.style.top)-22,w+44,h+44,'aim');a.style.scale=e.style.scale;s.before(a);return a};
+const aim=(e,n,w,h,p=22)=>{const s=e.previousElementSibling?.classList.contains('sh')?e.previousElementSibling:e,a=img(e.parentNode,'h_'+n,parseFloat(e.style.left)-p,parseFloat(e.style.top)-p,w+2*p,h+2*p,'aim');a.style.scale=e.style.scale;s.before(a);return a};
 const lit=(b,...L)=>{b.onpointerenter=b.onfocus=()=>L.forEach(e=>e.classList.add('on'));b.onpointerleave=b.onblur=()=>L.forEach(e=>e.classList.remove('on'))};
 const carry=(item,zones)=>live(new Promise(res=>{const hx=parseFloat(item.style.left),hy=parseFloat(item.style.top),W=item.offsetWidth,H=item.offsetHeight;let d=null,held=false,fin=false;const r0=run;item.classList.add('grab');item.style.zIndex=4;
   const Z=zones.map((z,i)=>{const b=add(scene,'button','zone',{left:z.x,top:z.y,width:z.w,height:z.h});b.setAttribute('aria-label',z.name+'에 놓기');const a=z.aim=aim(z.el,...z.halo);lit(b,a,z.el);b.onclick=()=>put(i);return b});scene.append(item);
@@ -333,9 +333,9 @@ const things=(x,y,w,h,name)=>{const b=add(scene,'button','',{position:'absolute'
 
 /* 어두운 가게에서 돋보기로 단서 찾기 */
 const search=clues=>live(new Promise(res=>{let box;const dim=add(scene,'div','dim');const lens=img(scene,'lens',0,0,230,383);const r0=run;let n=0,cx=760,cy=560;
-  const B=clues.map(c=>{const b=things(c.x-70,c.y-55,140,110,c.name);b.className='clue';c.draw(b);b.onfocus=()=>{if(b.matches(':focus-visible'))at(c.x,c.y)};
-    b.onclick=async()=>{if(S.busy||b.got)return;if(b.style.opacity<.5)at(c.x,c.y);S.busy=true;b.got=true;b.classList.add('got');snd.coin();n++;box.add(c.ic);await wait(700);await talk(...c.say);if(n===clues.length){stage.removeEventListener('pointermove',mv);stage.removeEventListener('pointerdown',mv);dim.style.transition=lens.style.transition='opacity .7s';dim.style.opacity=lens.style.opacity=0;await wait(700);dim.remove();lens.remove();box.off();return res()}S.busy=false;rest()};return b});
-  const at=(x,y)=>{cx=x;cy=y;lens.style.left=x-99+'px';lens.style.top=y-99+'px';dim.style.setProperty('--x',x+'px');dim.style.setProperty('--y',y+'px');B.forEach((b,i)=>{const d=Math.hypot(x-clues[i].x,y-clues[i].y);b.style.opacity=b.got?1:Math.max(0,Math.min(1,(150-d)/70))})};
+  const B=clues.map(c=>{const b=things(c.x-70,c.y-55,140,110,c.name);b.className='clue';c.draw(b);if(c.lit)aim(b.querySelector('img'),c.lit,130,69,34);else img(b,'h_feet',-34,-34,208,178,'aim').after(b.querySelector('svg'));b.onfocus=()=>{if(b.matches(':focus-visible'))at(c.x,c.y)};
+    b.onclick=async()=>{if(S.busy||b.got)return;if(b.style.opacity<.5)at(c.x,c.y);S.busy=true;b.got=true;b.style.clipPath='';b.classList.add('got');snd.coin();n++;box.add(c.ic);await wait(700);await talk(...c.say);if(n===clues.length){stage.removeEventListener('pointermove',mv);stage.removeEventListener('pointerdown',mv);dim.style.transition=lens.style.transition='opacity .7s';dim.style.opacity=lens.style.opacity=0;await wait(700);dim.remove();lens.remove();box.off();return res()}S.busy=false;rest()};return b});
+  const at=(x,y)=>{cx=x;cy=y;lens.style.left=x-99+'px';lens.style.top=y-99+'px';dim.style.setProperty('--x',x+'px');dim.style.setProperty('--y',y+'px');B.forEach((b,i)=>{const d=Math.hypot(x-clues[i].x,y-clues[i].y);b.style.opacity=b.got?1:Math.max(0,Math.min(1,(150-d)/70));b.style.clipPath=b.got?'':`circle(80px at ${x-clues[i].x+70}px ${y-clues[i].y+55}px)`})};
   const mv=e=>{if(r0!==run){stage.removeEventListener('pointermove',mv);stage.removeEventListener('pointerdown',mv);return}if(!S.busy&&!over.children.length)at(...pt(e))};stage.addEventListener('pointermove',mv);stage.addEventListener('pointerdown',mv);at(cx,cy);scene.append(dim,lens);B.forEach(b=>scene.append(b));box=tally('단서',clues.length);
   }));
 
@@ -385,7 +385,7 @@ async function scene1(){bakery();chat(1015,425,462,true);S.busy=true;trail(0);si
   await talk(['me','얼굴은 숨겨도 장부는 못 숨겨요.<br>세모 가면의 <b>코인을 따라가면 돼요!</b>']);await B.shut();trail(1,true);await wait(700);
   await card(1,'가면을 써도 기록은 남아요',q=>{mk(q,'m_circle',290,206,120,'빵집 주인');mk(q,'m_tri',870,206,120,'도둑','얼굴은 아직 몰라요');heap(q,580,146,5);arrow(q,410,221,750,221)},'코인을 <b>누가 받았는지</b> 장부에 모두 적혀요.',[['m_tri','가면','지갑 주소','이름 대신 쓰는 번호예요'],['m_book','장부','블록체인','누구나 볼 수 있는 기록이에요']],'단서도 찾아보기');
   sign(800,'가게 앞 바닥을 비춰 보세요','돋보기로 단서를 찾아 누르세요');puzzle('S');
-  await search([{x:178,y:800,name:'빨간 실',ic:'thread',draw:b=>img(b,'thread',5,20,130,69),say:[['me','빨간 실이에요!<br>도둑의 옷에서 풀린 것 같아요.']]},{x:1275,y:775,name:'열쇠',ic:'key',draw:b=>img(b,'key',5,18,130,69),say:[['baker','우리 가게 열쇠잖아! 문을 부순 게 아니라<br><b>열쇠로 열고</b> 들어왔군.']]},{x:1580,y:850,name:'발자국',ic:'foot_off',draw:feet,say:[['me','발자국이 골목 쪽으로 이어져요.<br>코인을 들고 저리로 갔네요.']]}]);
+  await search([{x:178,y:800,name:'빨간 실',ic:'thread',lit:'thread',draw:b=>img(b,'thread',5,20,130,69),say:[['me','빨간 실이에요!<br>도둑의 옷에서 풀린 것 같아요.']]},{x:1275,y:775,name:'열쇠',ic:'key',lit:'key',draw:b=>img(b,'key',5,18,130,69),say:[['baker','우리 가게 열쇠잖아! 문을 부순 게 아니라<br><b>열쇠로 열고</b> 들어왔군.']]},{x:1580,y:850,name:'발자국',ic:'foot_off',draw:feet,say:[['me','발자국이 골목 쪽으로 이어져요.<br>코인을 들고 저리로 갔네요.']]}]);
   over2();await talk(['baker','열쇠를 맡긴 사람은 딱 네 명이야.<br>점원, 뱃사람, 우유 장수, 망토 가게 주인!']);
   meter();await talk(['me','서둘러요! 헤매면 도둑이 멀어져요.<br><b>세 걸음 안</b>으로 쫓아가면 코인을 더 되찾아요.']);
   const U=lineup(['단서를 보고 카드를 한 장 눌러서 지우세요','도둑일 수 없는 사람은 누구일까요?'],[['key','가게 열쇠'],['thread','빨간 실']]);puzzle('X1');
@@ -498,9 +498,9 @@ async function scene5(){hall();us();S.busy=true;const jar=thief();jar.style.tran
   if(!calm)await live(jar.animate([0,-3,3,-3,3,-3,3,0].map(d=>({transform:`translateY(${d?-10:0}px) rotate(${d}deg)`})),{duration:1100}).finished);
   const all=[...hot,...mix];await Promise.all(all.map((c,i)=>wait(i*110).then(()=>{c.style.opacity=1;return fly(c,...SIX[(i+3)%6],600,170)})));
   for(let k=0;k<4;k++){const a=all[k],b=all[(k+3)%6],p=[a.style.left,a.style.top].map(parseFloat),q=[b.style.left,b.style.top].map(parseFloat);await Promise.all([fly(a,...q,330,90),fly(b,...p,330,20)])}
-  sign(800,'똑같은 코인이 6개나 쏟아졌어요','훔친 코인 2개를 골라 보세요');S.busy=false;const cb=[],pk=[];await live(new Promise(res=>all.forEach(c=>{c.classList.add('glow');const b=things(parseFloat(c.style.left)-8,parseFloat(c.style.top)-8,74,70,'코인 고르기');b.className='person';
-    b.onclick=()=>{if(pk.length>1)return;b.remove();pk.push(c);c.classList.remove('glow');hop(c,60);snd.knock();const m=txt(scene,'?',parseFloat(c.style.left)+29,parseFloat(c.style.top)-26,56,'#B8371B','c');m.style.textShadow='0 0 6px #FBF1DC,0 0 6px #FBF1DC,0 0 6px #FBF1DC';qm.push(m);if(pk.length>1)res();else sub('1개를 골랐어요. 하나 더 골라 보세요')};cb.push(b)})));
-  S.busy=true;cb.forEach(b=>b.remove());all.forEach(c=>c.classList.remove('glow'));await wait(900);lost();sign(800,'한번 섞이면 모두 똑같아 보여요','맞는지 아무도 알 수 없어요');
+  sign(800,'똑같은 코인이 6개나 쏟아졌어요','훔친 코인 2개를 골라 보세요');S.busy=false;const cb=[],pk=[];await live(new Promise(res=>all.forEach((c,i)=>{const h=c.halo=aim(c,'coin',58,54,34);h.classList.add('cn');all.reduce((a,x)=>a.compareDocumentPosition(x)&2?x:a).before(h);h.style.animationDelay=i*-.2+'s';if(!calm)c.nod=c.animate([{transform:'none'},{transform:'translateY(-9px)',offset:.1},{transform:'none',offset:.2},{transform:'none'}],{duration:2400,delay:i*140,iterations:Infinity,easing:'ease-in-out'});const b=things(parseFloat(c.style.left)-8,parseFloat(c.style.top)-8,74,70,'코인 고르기');lit(b,h);
+    b.onclick=()=>{if(pk.length>1)return;b.remove();pk.push(c);c.halo.remove();c.nod?.cancel();hop(c,60);snd.knock();const m=txt(scene,'?',parseFloat(c.style.left)+29,parseFloat(c.style.top)-26,56,'#B8371B','c');m.style.textShadow='0 0 6px #FBF1DC,0 0 6px #FBF1DC,0 0 6px #FBF1DC';qm.push(m);if(pk.length>1)res();else sub('1개를 골랐어요. 하나 더 골라 보세요')};cb.push(b)})));
+  S.busy=true;cb.forEach(b=>b.remove());all.forEach(c=>{c.halo.remove();c.nod?.cancel()});await wait(900);lost();sign(800,'한번 섞이면 모두 똑같아 보여요','맞는지 아무도 알 수 없어요');
   await talk(['me','이 2개가 맞을까요…? 섞이고 나면<br>누구 코인인지 아무도 몰라요.'],['baker',N?'코인은 못 가려도 <b>사람</b>은 찾을 수 있네!<br>누구인지 밝혀서 2개를 돌려받으세.':'이런, 벌써 2개를 돈으로 바꿨군!<br>누구인지라도 어서 밝혀 보게.']);qm.forEach(m=>m.remove());
   await chapter('환전소에서',['m_hex','지금 쓴 가면',0,'진짜 얼굴'],'육각 가면은 누구일까요?','거스름돈과 시간으로 찾아낸 가면들을<br><b>순서대로 이어</b> 보세요.','가면 놓아 보기');sign(800,'훔칠 때부터 지금까지 쓴 가면을 차례로 놓으세요','도둑은 어떤 가면을 거쳐 왔을까요?');scene.querySelectorAll('img[data-who]').forEach(e=>{e.previousSibling.remove();e.remove()});all.forEach(c=>c.remove());hero(420,412,510);const q=panel(scene,'board700x660',1184,218,700,736,'pop side hush');$('#trail')?.remove();txt(q,'코인이 지나온 길',350,64,36,'var(--sand)','c');img(q,'line',54,98,592,5);
   const X=[114.5,271.5,428.5,585.5],cap=['빵집 주인','훔친 가면','거스름돈 가면','섬에서 쓴 가면'];X.forEach((x,i)=>{add(q,'div','slot',{left:x-50,top:134});txt(q,cap[i],x,262,19,'var(--chalk)','c');if(i)txt(q,'→',x-78.5,184,30,'var(--cream)','c')});img(q,'m_circle',X[0]-42,142,84,84);img(q,'line',54,296,592,5);txt(q,'끌어다 놓거나 눌러서 채워요',350,324,20,'var(--chalk)','c');
@@ -550,7 +550,7 @@ function result(){const N=near(),W=S.pick===1,got=(W?3:0)+(N?2:0);S.busy=false;b
 
 const STEPS=[title,scene1,scene2,scene3,scene4,scene5,scene6,scene7,result];
 /* 그림을 모두 받은 뒤 시작 */
-const ALL='runner2 door maskcard h_baker_side h_sailor h_hood h_moon h_door h_chip h_maskcard desk m_coin bg_village bg_bakery bg_island bg_office me me_side shop baker_side thief runner sailor hood hoodjar hoodjar_face moon reveal mask_diamond mask_oval bread jar coin bag tag lens m_circle m_tri m_square m_hex m_moon m_diamond m_oval m_star m_flower m_drop sus_sailor sus_clerk sus_moon sus_shop board1160x550 board1160x640 hood_face m_book key thread strip who_230 who_280 sign740 sign800 logo floor note talk board410x350 board410x265 board410x435 board700x660 chip_210 chip_230 chip_280 chip_290 chip_310 chip_420  red_230  red_270  btn_red btn_ochre result post line foot_on foot_off'.split(/\s+/);
+const ALL='h_coin h_thread h_key h_feet runner2 door maskcard h_baker_side h_sailor h_hood h_moon h_door h_chip h_maskcard desk m_coin bg_village bg_bakery bg_island bg_office me me_side shop baker_side thief runner sailor hood hoodjar hoodjar_face moon reveal mask_diamond mask_oval bread jar coin bag tag lens m_circle m_tri m_square m_hex m_moon m_diamond m_oval m_star m_flower m_drop sus_sailor sus_clerk sus_moon sus_shop board1160x550 board1160x640 hood_face m_book key thread strip who_230 who_280 sign740 sign800 logo floor note talk board410x350 board410x265 board410x435 board700x660 chip_210 chip_230 chip_280 chip_290 chip_310 chip_420  red_230  red_270  btn_red btn_ochre result post line foot_on foot_off'.split(/\s+/);
 $('#sound').style.backgroundImage=$('#back').style.backgroundImage=`url(${src('tag')})`;
 const ld=add(scene,'span','t c',{left:960,top:540,fontSize:32,color:'var(--lite)'},'마을로 가는 중');
 let done=0;Promise.all([...ALL.map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>{ld.textContent=`마을로 가는 중 ${Math.round(++done/ALL.length*100)}%`;r()};i.src=src(n)})),Promise.race([document.fonts.load('700 24px '+FONT,'가면 마을의 사라진 코인'),wait(3000)]).catch(()=>{})]).then(()=>{Object.assign(S,history.state?.S);show(history.state?.step||0)});
